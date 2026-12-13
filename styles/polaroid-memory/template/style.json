@@ -1,0 +1,65 @@
+{
+  "id": "polaroid-memory",
+  "name": "Polaroid Memory",
+  "layout": "quote",
+  "texture": "grain",
+  "caption_style": "serif-fade",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#efe7da",
+    "bg2": "#e2d5bf",
+    "text": "#4a3b2a",
+    "accent": "#c97b4a",
+    "muted": "#97836c"
+  },
+  "typography": {
+    "font": "Georgia, serif",
+    "headline_weight": 600
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "SUMMER '09",
+      "headline": [
+        "WE DIDN'T KNOW",
+        "IT WAS GOLDEN"
+      ],
+      "sub": "Shake the frame and it develops slower.",
+      "metric": "36 EXP",
+      "metric_label": "FILM"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "THE DRIVE",
+      "headline": [
+        "ONE TANK",
+        "THREE FRIENDS"
+      ],
+      "sub": "Every song on the radio was ours.",
+      "metric": "412 mi",
+      "metric_label": "ROAD TRIP"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "DEVELOPED",
+      "headline": [
+        "IT CAME OUT",
+        "PERFECT"
+      ],
+      "sub": "Faded edges make it truer, not less.",
+      "metric": "KEEP",
+      "metric_label": "THIS ONE"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

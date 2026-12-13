@@ -1,0 +1,65 @@
+{
+  "id": "warm-parchment",
+  "name": "Warm Parchment",
+  "layout": "editorial",
+  "texture": "paper",
+  "caption_style": "serif-fade",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#f3e9d2",
+    "bg2": "#e8d9b8",
+    "text": "#3d2c17",
+    "accent": "#a15c2d",
+    "muted": "#8a7355"
+  },
+  "typography": {
+    "font": "Georgia, \"Times New Roman\", serif",
+    "headline_weight": 600
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "CHAPTER ONE",
+      "headline": [
+        "IT BEGAN",
+        "WITH A LETTER"
+      ],
+      "sub": "Ink dried faster than the rumor spread.",
+      "metric": "1849",
+      "metric_label": "THE YEAR"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "THE JOURNEY",
+      "headline": [
+        "SEVEN SEAS",
+        "ONE MAP"
+      ],
+      "sub": "Every harbor told a different story.",
+      "metric": "7",
+      "metric_label": "SEAS"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "THE RETURN",
+      "headline": [
+        "HOME IS",
+        "A HANDWRITING"
+      ],
+      "sub": "Recognize it anywhere. Belong to it anyway.",
+      "metric": " fin ",
+      "metric_label": "FINIS"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

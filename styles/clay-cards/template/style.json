@@ -1,0 +1,65 @@
+{
+  "id": "clay-cards",
+  "name": "Clay Cards",
+  "layout": "masthead",
+  "texture": "grain",
+  "caption_style": "word-pop",
+  "motion": "pulse",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#f6e8da",
+    "bg2": "#ecd9c3",
+    "text": "#4a3220",
+    "accent": "#e07a5f",
+    "muted": "#a08064"
+  },
+  "typography": {
+    "font": "\"Segoe UI\", sans-serif",
+    "headline_weight": 800
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "MAKE SOMETHING",
+      "headline": [
+        "SOFT",
+        "AND HONEST"
+      ],
+      "sub": "Clay remembers every thumbprint.",
+      "metric": "100%",
+      "metric_label": "HANDMADE"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "SHAPE IT",
+      "headline": [
+        "ROUND EDGES",
+        "KIND HANDS"
+      ],
+      "sub": "No sharp corners in this workshop.",
+      "metric": "RND",
+      "metric_label": "FINISH"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "BAKE DAY",
+      "headline": [
+        "GENTLE HEAT",
+        "REAL PATIENCE"
+      ],
+      "sub": "Warm, matte, and ready to hold.",
+      "metric": "180°",
+      "metric_label": "OVEN"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

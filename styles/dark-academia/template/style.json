@@ -1,0 +1,65 @@
+{
+  "id": "dark-academia",
+  "name": "Dark Academia",
+  "layout": "quote",
+  "texture": "vignette",
+  "caption_style": "serif-fade",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#16130f",
+    "bg2": "#241d15",
+    "text": "#e9dfc9",
+    "accent": "#b08d57",
+    "muted": "#8a7c63"
+  },
+  "typography": {
+    "font": "Georgia, \"Times New Roman\", serif",
+    "headline_weight": 600
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "LECTURE IX",
+      "headline": [
+        "KNOWLEDGE IS",
+        "A QUIET POWER"
+      ],
+      "sub": "Read slowly. Argue softly. Win completely.",
+      "metric": "IX",
+      "metric_label": "LECTURE"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "THE LIBRARY",
+      "headline": [
+        "SHELVES OF",
+        "UNFINISHED THOUGHTS"
+      ],
+      "sub": "Every margin note is a conversation.",
+      "metric": "1200",
+      "metric_label": "VOLUMES"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "THE THESIS",
+      "headline": [
+        "DEFEND IT",
+        "IN LATIN, IF NEEDED"
+      ],
+      "sub": "Quod erat demonstrandum. Class dismissed.",
+      "metric": "Q.E.D.",
+      "metric_label": "CONCLUSION"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

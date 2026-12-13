@@ -1,0 +1,65 @@
+{
+  "id": "timeline-chronicle",
+  "name": "Timeline Chronicle",
+  "layout": "timeline",
+  "texture": "paper",
+  "caption_style": "bold-highlight",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#f0ead9",
+    "bg2": "#e3dac2",
+    "text": "#2e2a1e",
+    "accent": "#b4552d",
+    "muted": "#8a7f63"
+  },
+  "typography": {
+    "font": "Georgia, serif",
+    "headline_weight": 700
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "YEAR 1200",
+      "headline": [
+        "THE CHRONICLE",
+        "BEGINS"
+      ],
+      "sub": "Monks wrote it down so we would not forget.",
+      "metric": "1200",
+      "metric_label": "YEAR"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "YEAR 1450",
+      "headline": [
+        "PRINT CHANGES",
+        "EVERYTHING"
+      ],
+      "sub": "Ideas learned to travel faster than armies.",
+      "metric": "1450",
+      "metric_label": "YEAR"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "TODAY",
+      "headline": [
+        "YOU ARE",
+        "READING HISTORY"
+      ],
+      "sub": "Every scroll adds a line. Yours is next.",
+      "metric": "NOW",
+      "metric_label": "YEAR"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

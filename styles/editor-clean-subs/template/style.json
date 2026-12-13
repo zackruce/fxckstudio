@@ -1,0 +1,65 @@
+{
+  "id": "editor-clean-subs",
+  "name": "Editor Clean Subs",
+  "layout": "lower-third",
+  "texture": "vignette",
+  "caption_style": "minimal-sub",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#101014",
+    "bg2": "#1b1b22",
+    "text": "#f5f5f7",
+    "accent": "#f5f5f7",
+    "muted": "#8e8e98"
+  },
+  "typography": {
+    "font": "\"Segoe UI\", sans-serif",
+    "headline_weight": 700
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "CAPTIONS ON",
+      "headline": [
+        "READABLE AT",
+        "A GLANCE"
+      ],
+      "sub": "Large enough for the back row of a phone.",
+      "metric": "100%",
+      "metric_label": "LEGIBLE"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "SAFE ZONE",
+      "headline": [
+        "CLEAR OF",
+        "PLATFORM UI"
+      ],
+      "sub": "Under every overlay. Over every shrug.",
+      "metric": "✓",
+      "metric_label": "SAFE"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "DONE",
+      "headline": [
+        "QUIET",
+        "CONFIDENCE"
+      ],
+      "sub": "The words serve the video. Always.",
+      "metric": "ON",
+      "metric_label": "SUBS"
+    }
+  ],
+  "sfx_cue_s": 2.0
+}

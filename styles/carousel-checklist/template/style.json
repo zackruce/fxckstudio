@@ -1,0 +1,56 @@
+{
+  "id": "carousel-checklist",
+  "name": "Carousel Checklist",
+  "layout": "slides",
+  "texture": "grid",
+  "caption_style": "bold-highlight",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1350,
+  "fps": 30,
+  "duration_s": 6.0,
+  "palette": {
+    "bg": "#f7f8f7",
+    "bg2": "#eef1ee",
+    "text": "#1d2521",
+    "accent": "#1f7a5c",
+    "muted": "#748078"
+  },
+  "typography": {
+    "font": "\"Segoe UI\", sans-serif",
+    "headline_weight": 700
+  },
+  "slides": [
+    {
+      "kicker": "THE LAUNCH CHECKLIST",
+      "headline": "☐ Domain connected.",
+      "body": "Slide 1 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "THE LAUNCH CHECKLIST",
+      "headline": "☐ Landing page live.",
+      "body": "Slide 2 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "THE LAUNCH CHECKLIST",
+      "headline": "☐ Analytics verified.",
+      "body": "Slide 3 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "THE LAUNCH CHECKLIST",
+      "headline": "☐ Email sequence armed.",
+      "body": "Slide 4 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "THE LAUNCH CHECKLIST",
+      "headline": "☐ Support macro written.",
+      "body": "Slide 5 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "THE LAUNCH CHECKLIST",
+      "headline": "☑ Ship it.",
+      "body": "Slide 6 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    }
+  ],
+  "sfx_cue_s": 1.0
+}

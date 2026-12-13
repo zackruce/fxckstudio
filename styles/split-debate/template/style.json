@@ -1,0 +1,65 @@
+{
+  "id": "split-debate",
+  "name": "Split Debate",
+  "layout": "split",
+  "texture": "grid",
+  "caption_style": "bold-highlight",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#101116",
+    "bg2": "#1b1c24",
+    "text": "#f5f5f7",
+    "accent": "#5ac8fa",
+    "muted": "#8e8e98"
+  },
+  "typography": {
+    "font": "\"Segoe UI\", Impact, sans-serif",
+    "headline_weight": 900
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "ROUND ONE",
+      "headline": [
+        "THE CLAIM",
+        "IS SIMPLE"
+      ],
+      "sub": "State it plainly. Then defend every word.",
+      "metric": "78%",
+      "metric_label": "AGREE"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "REBUTTAL",
+      "headline": [
+        "THE NUMBERS",
+        "DISAGREE"
+      ],
+      "sub": "Feelings lose to denominators every time.",
+      "metric": "22%",
+      "metric_label": "REMAIN"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "VERDICT",
+      "headline": [
+        "SPLIT",
+        "DECISION"
+      ],
+      "sub": "The audience picks a side at the end.",
+      "metric": "TIE",
+      "metric_label": "AT CLOSE"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

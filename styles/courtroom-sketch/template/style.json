@@ -1,0 +1,65 @@
+{
+  "id": "courtroom-sketch",
+  "name": "Courtroom Sketch",
+  "layout": "timeline",
+  "texture": "paper",
+  "caption_style": "boxed-news",
+  "motion": "steps",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#efe9dc",
+    "bg2": "#e0d5bd",
+    "text": "#2b2620",
+    "accent": "#8c2f22",
+    "muted": "#8a7c63"
+  },
+  "typography": {
+    "font": "Georgia, serif",
+    "headline_weight": 700
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "THE COURT CALLS",
+      "headline": [
+        "ORDER IN",
+        "THE COURT"
+      ],
+      "sub": "All rise for the evidence.",
+      "metric": "CASE 41",
+      "metric_label": "DOCKET"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "TESTIMONY",
+      "headline": [
+        "UNDER OATH",
+        "THE WHOLE TRUTH"
+      ],
+      "sub": "The sketch artist heard every word.",
+      "metric": "SWORN",
+      "metric_label": "IN"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "VERDICT",
+      "headline": [
+        "THE JURY",
+        "HAS DECIDED"
+      ],
+      "sub": "Pencils down. History is written.",
+      "metric": "GUILTY",
+      "metric_label": "VERDICT"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

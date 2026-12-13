@@ -1,0 +1,65 @@
+{
+  "id": "manga-halftone",
+  "name": "Manga Halftone",
+  "layout": "masthead",
+  "texture": "halftone",
+  "caption_style": "word-pop",
+  "motion": "pulse",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#fdf7ee",
+    "bg2": "#f3e6cf",
+    "text": "#161616",
+    "accent": "#e63946",
+    "muted": "#7a7264"
+  },
+  "typography": {
+    "font": "\"Arial Black\", Arial, sans-serif",
+    "headline_weight": 900
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "CHAPTER 12",
+      "headline": [
+        "POWER LEVEL",
+        "OVERFLOWING"
+      ],
+      "sub": "The panel cannot contain him anymore.",
+      "metric": "9000+",
+      "metric_label": "POWER"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "NEXT PANEL",
+      "headline": [
+        "HE DODGES",
+        "THE BLAST"
+      ],
+      "sub": "Speed lines do the talking now.",
+      "metric": "0.4s",
+      "metric_label": "REACTION"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "FINALE",
+      "headline": [
+        "ONE STRIKE",
+        "ENOUGH"
+      ],
+      "sub": "End the chapter. Start the legend.",
+      "metric": "K.O.",
+      "metric_label": "RESULT"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

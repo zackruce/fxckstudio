@@ -1,0 +1,65 @@
+{
+  "id": "blueprint-tech",
+  "name": "Blueprint Tech",
+  "layout": "terminal",
+  "texture": "blueprint",
+  "caption_style": "karaoke-bar",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#0b2a4a",
+    "bg2": "#103a63",
+    "text": "#dceeff",
+    "accent": "#5ac8fa",
+    "muted": "#7fb2d9"
+  },
+  "typography": {
+    "font": "\"Consolas\", \"Courier New\", monospace",
+    "headline_weight": 700
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "FIG. 01 — SCHEMATIC",
+      "headline": [
+        "DRAW IT",
+        "LIKE AN ENGINEER"
+      ],
+      "sub": "Tolerance first, decoration last.",
+      "metric": "±0.1",
+      "metric_label": "TOLERANCE"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "FIG. 02 — LOAD PATH",
+      "headline": [
+        "EVERY LINE",
+        "CARRIES WEIGHT"
+      ],
+      "sub": "Structure is the story here.",
+      "metric": "42 kN",
+      "metric_label": "LOAD"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "FIG. 03 — SIGN-OFF",
+      "headline": [
+        "BUILT TO",
+        "SPECIFICATION"
+      ],
+      "sub": "Stamped, measured, shipped.",
+      "metric": "PASS",
+      "metric_label": "INSPECTION"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

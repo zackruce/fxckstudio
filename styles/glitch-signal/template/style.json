@@ -1,0 +1,65 @@
+{
+  "id": "glitch-signal",
+  "name": "Glitch Signal",
+  "layout": "masthead",
+  "texture": "crt",
+  "caption_style": "word-pop",
+  "motion": "pulse",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#0a0a0c",
+    "bg2": "#16161c",
+    "text": "#f5f5f7",
+    "accent": "#3ddc97",
+    "muted": "#6e6e7a"
+  },
+  "typography": {
+    "font": "\"Consolas\", monospace",
+    "headline_weight": 800
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "SIGNAL LOST",
+      "headline": [
+        "PLEASE STAND",
+        "BY"
+      ],
+      "sub": "Interference is telling its own story tonight.",
+      "metric": "404",
+      "metric_label": "ERROR"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "SIGNAL FOUND",
+      "headline": [
+        "THE PICTURE",
+        "RETURNS"
+      ],
+      "sub": "Half a frame is still a frame.",
+      "metric": "60%",
+      "metric_label": "SYNC"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "BROADCAST",
+      "headline": [
+        "YOU ARE",
+        "BACK LIVE"
+      ],
+      "sub": "Stay tuned. It gets louder from here.",
+      "metric": "LIVE",
+      "metric_label": "ON AIR"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

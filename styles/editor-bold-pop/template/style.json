@@ -1,0 +1,65 @@
+{
+  "id": "editor-bold-pop",
+  "name": "Editor Bold Pop",
+  "layout": "masthead",
+  "texture": "grid",
+  "caption_style": "word-pop",
+  "motion": "pulse",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#0d0d10",
+    "bg2": "#17171c",
+    "text": "#f5f5f7",
+    "accent": "#ffd60a",
+    "muted": "#8e8e98"
+  },
+  "typography": {
+    "font": "\"Segoe UI\", Impact, sans-serif",
+    "headline_weight": 900
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "WORD BY WORD",
+      "headline": [
+        "SPEAK IT",
+        "BIG"
+      ],
+      "sub": "Every syllable gets its own entrance.",
+      "metric": "POP!",
+      "metric_label": "STYLE"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "EMPHASIS",
+      "headline": [
+        "THE KEY WORD",
+        "GOES YELLOW"
+      ],
+      "sub": "Eyes track the voice, not the noise.",
+      "metric": "100%",
+      "metric_label": "SYNC"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "HOOKED",
+      "headline": [
+        "TOO LOUD",
+        "TO IGNORE"
+      ],
+      "sub": "Captions doing the thumbnail's job.",
+      "metric": "LOUD",
+      "metric_label": "AND CLEAR"
+    }
+  ],
+  "sfx_cue_s": 2.0
+}

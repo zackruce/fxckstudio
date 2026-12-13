@@ -1,0 +1,54 @@
+[
+  {
+    "id": "hook",
+    "start": 0.0,
+    "end": 3.0,
+    "kicker": "THE EVIDENCE",
+    "headline": ["ONE HONEST", "PLATE FIRST"],
+    "image": "assets/plate1.png",
+    "panX": 44,
+    "panY": -22,
+    "zoomStart": 1.04,
+    "zoomEnd": 1.16,
+    "accent": "#38bdf8"
+  },
+  {
+    "id": "detail",
+    "start": 3.0,
+    "end": 6.0,
+    "kicker": "CLOSE-UP MATH",
+    "headline": ["THE DETAIL", "BECOMES TRUTH"],
+    "image": "assets/plate2.png",
+    "panX": -38,
+    "panY": 18,
+    "zoomStart": 1.1,
+    "zoomEnd": 1.24,
+    "accent": "#f59e0b"
+  },
+  {
+    "id": "pan",
+    "start": 6.0,
+    "end": 9.0,
+    "kicker": "SLOW PAN",
+    "headline": ["EVIDENCE INTO", "PURE MOMENTUM"],
+    "image": "assets/plate3.png",
+    "panX": 60,
+    "panY": 10,
+    "zoomStart": 1.02,
+    "zoomEnd": 1.12,
+    "accent": "#34d399"
+  },
+  {
+    "id": "close",
+    "start": 9.0,
+    "end": 12.0,
+    "kicker": "HOLD THE FRAME",
+    "headline": ["HOLD IT.", "LET IT LAND."],
+    "image": "assets/plate4.png",
+    "panX": -24,
+    "panY": -30,
+    "zoomStart": 1.12,
+    "zoomEnd": 1.2,
+    "accent": "#fb7185"
+  }
+]

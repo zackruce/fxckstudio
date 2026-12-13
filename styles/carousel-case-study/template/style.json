@@ -1,0 +1,56 @@
+{
+  "id": "carousel-case-study",
+  "name": "Carousel Case Study",
+  "layout": "slides",
+  "texture": "paper",
+  "caption_style": "boxed-news",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1350,
+  "fps": 30,
+  "duration_s": 6.0,
+  "palette": {
+    "bg": "#ece9e2",
+    "bg2": "#dbd7cc",
+    "text": "#141414",
+    "accent": "#b4552d",
+    "muted": "#6b6b66"
+  },
+  "typography": {
+    "font": "Georgia, serif",
+    "headline_weight": 700
+  },
+  "slides": [
+    {
+      "kicker": "FROM PROBLEM TO PROOF",
+      "headline": "The problem, measured.",
+      "body": "Slide 1 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "FROM PROBLEM TO PROOF",
+      "headline": "Baseline: six weeks of data.",
+      "body": "Slide 2 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "FROM PROBLEM TO PROOF",
+      "headline": "The intervention, exactly.",
+      "body": "Slide 3 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "FROM PROBLEM TO PROOF",
+      "headline": "Week two: signal appears.",
+      "body": "Slide 4 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "FROM PROBLEM TO PROOF",
+      "headline": "Week six: verdict lands.",
+      "body": "Slide 5 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "FROM PROBLEM TO PROOF",
+      "headline": "Appendix: raw numbers.",
+      "body": "Slide 6 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    }
+  ],
+  "sfx_cue_s": 1.0
+}

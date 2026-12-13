@@ -1,0 +1,48 @@
+{
+  "id": "editor-clean-subs",
+  "name": "Editor Clean Subs",
+  "version": "1.0.0",
+  "blurb": "Clean subtitles: quiet lower-third captions that never fight the picture.",
+  "formats": [
+    "short"
+  ],
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "category": "ai-editor",
+  "steps": [
+    {
+      "id": "plan",
+      "label": "Write hook & script"
+    },
+    {
+      "id": "voice",
+      "label": "Voice & word timing (data/words.json)"
+    },
+    {
+      "id": "cues",
+      "label": "Set shot timestamps & pacing"
+    },
+    {
+      "id": "build",
+      "label": "Build scenes (style.json recipe)"
+    },
+    {
+      "id": "check",
+      "label": "Inspect contact sheet over MCP"
+    },
+    {
+      "id": "sound",
+      "label": "Mix stems (audio_mix) & loudness"
+    },
+    {
+      "id": "render",
+      "label": "Render MP4 (png or jpeg draft)"
+    },
+    {
+      "id": "qa",
+      "label": "Pass studio_qa_audit gate"
+    }
+  ]
+}

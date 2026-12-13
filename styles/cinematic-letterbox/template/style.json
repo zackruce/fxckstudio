@@ -1,0 +1,66 @@
+{
+  "id": "cinematic-letterbox",
+  "name": "Cinematic Letterbox",
+  "layout": "masthead",
+  "texture": "cinematic",
+  "caption_style": "minimal-sub",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#0b0b0d",
+    "bg2": "#151518",
+    "text": "#f5f0e6",
+    "accent": "#d8c49a",
+    "muted": "#8e8e98"
+  },
+  "typography": {
+    "font": "Georgia, serif",
+    "headline_weight": 600
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "SCENE 01",
+      "headline": [
+        "SOME STORIES",
+        "WHISPER"
+      ],
+      "sub": "The loudest moment is the held breath.",
+      "metric": "2.39:1",
+      "metric_label": "ASPECT"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "SCENE 07",
+      "headline": [
+        "LIGHT FINDS",
+        "THE FACE"
+      ],
+      "sub": "Everything else falls out of frame.",
+      "metric": "f/1.8",
+      "metric_label": "LENS"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "SCENE 12",
+      "headline": [
+        "ROLL",
+        "CREDITS"
+      ],
+      "sub": "Hold the shot. Let it land.",
+      "metric": "CUT",
+      "metric_label": "PRINT"
+    }
+  ],
+  "sfx_cue_s": 1.5,
+  "letterbox": true
+}

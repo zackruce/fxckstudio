@@ -1,0 +1,56 @@
+{
+  "id": "carousel-compare-ab",
+  "name": "Carousel Compare A/B",
+  "layout": "slides",
+  "texture": "grain",
+  "caption_style": "bold-highlight",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1350,
+  "fps": 30,
+  "duration_s": 6.0,
+  "palette": {
+    "bg": "#14161c",
+    "bg2": "#1f222b",
+    "text": "#f5f5f7",
+    "accent": "#ff5d5d",
+    "muted": "#8e8e98"
+  },
+  "typography": {
+    "font": "\"Segoe UI\", sans-serif",
+    "headline_weight": 800
+  },
+  "slides": [
+    {
+      "kicker": "A VERSUS B, SETTLED",
+      "headline": "Version A looks safer.",
+      "body": "Slide 1 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "A VERSUS B, SETTLED",
+      "headline": "Version B feels faster.",
+      "body": "Slide 2 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "A VERSUS B, SETTLED",
+      "headline": "But feel is not data.",
+      "body": "Slide 3 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "A VERSUS B, SETTLED",
+      "headline": "Test A on 500 users.",
+      "body": "Slide 4 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "A VERSUS B, SETTLED",
+      "headline": "B wins by eleven points.",
+      "body": "Slide 5 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "A VERSUS B, SETTLED",
+      "headline": "Ship B. Retire A gracefully.",
+      "body": "Slide 6 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    }
+  ],
+  "sfx_cue_s": 1.0
+}

@@ -1,0 +1,65 @@
+{
+  "id": "luxury-editorial",
+  "name": "Luxury Editorial",
+  "layout": "editorial",
+  "texture": "vignette",
+  "caption_style": "serif-fade",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#111111",
+    "bg2": "#1e1c18",
+    "text": "#f3ead8",
+    "accent": "#c9a86a",
+    "muted": "#8f8672"
+  },
+  "typography": {
+    "font": "Georgia, \"Times New Roman\", serif",
+    "headline_weight": 600
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "AUTUMN EDIT",
+      "headline": [
+        "ELEGANCE IS",
+        "REFUSAL"
+      ],
+      "sub": "Of noise. Of hurry. Of enough.",
+      "metric": "N°5",
+      "metric_label": "ISSUE"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "THE COLLECTION",
+      "headline": [
+        "CRAFT YOU",
+        "CAN FEEL"
+      ],
+      "sub": "Seams, drape, and patience in every stitch.",
+      "metric": "48h",
+      "metric_label": "HANDWORK"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "RUNWAY",
+      "headline": [
+        "LESS, BUT",
+        "BETTER"
+      ],
+      "sub": "The season ends. The standard stays.",
+      "metric": "FIN",
+      "metric_label": "SHOW"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

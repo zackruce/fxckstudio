@@ -1,0 +1,56 @@
+{
+  "id": "carousel-dark-data",
+  "name": "Carousel Dark Data",
+  "layout": "slides",
+  "texture": "grid",
+  "caption_style": "karaoke-bar",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1350,
+  "fps": 30,
+  "duration_s": 6.0,
+  "palette": {
+    "bg": "#0d1117",
+    "bg2": "#161b24",
+    "text": "#e6edf3",
+    "accent": "#58a6ff",
+    "muted": "#7d8590"
+  },
+  "typography": {
+    "font": "\"Segoe UI\", sans-serif",
+    "headline_weight": 800
+  },
+  "slides": [
+    {
+      "kicker": "THE NUMBERS, HONESTLY",
+      "headline": "Revenue is not vanity. Profit is.",
+      "body": "Slide 1 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "THE NUMBERS, HONESTLY",
+      "headline": "Growth: plus 42 percent.",
+      "body": "Slide 2 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "THE NUMBERS, HONESTLY",
+      "headline": "Churn fell off a cliff. Good.",
+      "body": "Slide 3 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "THE NUMBERS, HONESTLY",
+      "headline": "Cohorts tell the truth.",
+      "body": "Slide 4 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "THE NUMBERS, HONESTLY",
+      "headline": "Unit economics, slide six.",
+      "body": "Slide 5 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "THE NUMBERS, HONESTLY",
+      "headline": "Screenshot this slide.",
+      "body": "Slide 6 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    }
+  ],
+  "sfx_cue_s": 1.0
+}

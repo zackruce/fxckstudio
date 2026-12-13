@@ -1,0 +1,48 @@
+{
+  "id": "story-card",
+  "name": "Editorial Story Card",
+  "version": "1.0.0",
+  "blurb": "Dark-editorial 9:16 story card on paper grain: bold ink headline callouts, smooth deterministic camera push-ins per shot, and word-synced kinetic captions timed from data/words.json.",
+  "formats": [
+    "short"
+  ],
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 12.0,
+  "steps": [
+    {
+      "id": "plan",
+      "label": "Write hook & story beats"
+    },
+    {
+      "id": "voice",
+      "label": "Voice & word timing (data/words.json)"
+    },
+    {
+      "id": "cues",
+      "label": "Set shot timestamps & push-ins"
+    },
+    {
+      "id": "build",
+      "label": "Build editorial cards & captions"
+    },
+    {
+      "id": "check",
+      "label": "Inspect contact sheet over MCP"
+    },
+    {
+      "id": "sound",
+      "label": "Mix stems (audio_mix) & loudness"
+    },
+    {
+      "id": "render",
+      "label": "Render MP4 (png or jpeg draft)"
+    },
+    {
+      "id": "qa",
+      "label": "Pass studio_qa_audit gate"
+    }
+  ],
+  "category": "faceless"
+}

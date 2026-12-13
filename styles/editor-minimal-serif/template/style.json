@@ -1,0 +1,65 @@
+{
+  "id": "editor-minimal-serif",
+  "name": "Editor Minimal Serif",
+  "layout": "editorial",
+  "texture": "grain",
+  "caption_style": "serif-fade",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#17130e",
+    "bg2": "#241c12",
+    "text": "#f3e6c8",
+    "accent": "#d8b26a",
+    "muted": "#9a855e"
+  },
+  "typography": {
+    "font": "Georgia, \"Times New Roman\", serif",
+    "headline_weight": 600
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "A QUIET FILM",
+      "headline": [
+        "WORDS AT",
+        "WHISPER VOLUME"
+      ],
+      "sub": "Some videos ask to be read, not shouted.",
+      "metric": "SOFT",
+      "metric_label": "TONE"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "THE INTERVIEW",
+      "headline": [
+        "HE PAUSED",
+        "BEFORE ANSWERING"
+      ],
+      "sub": "The pause is part of the transcript.",
+      "metric": "…",
+      "metric_label": "PAUSE"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "CREDITS",
+      "headline": [
+        "FIN",
+        "— E —"
+      ],
+      "sub": "Let the last line breathe before fading.",
+      "metric": "FIN",
+      "metric_label": "END"
+    }
+  ],
+  "sfx_cue_s": 2.0
+}

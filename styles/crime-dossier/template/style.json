@@ -1,0 +1,65 @@
+{
+  "id": "crime-dossier",
+  "name": "Crime Dossier",
+  "layout": "timeline",
+  "texture": "grain",
+  "caption_style": "boxed-news",
+  "motion": "steps",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#191512",
+    "bg2": "#2a231c",
+    "text": "#f0e6d2",
+    "accent": "#c8402a",
+    "muted": "#9a8b74"
+  },
+  "typography": {
+    "font": "\"Courier New\", monospace",
+    "headline_weight": 700
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "EXHIBIT A",
+      "headline": [
+        "THE TRAIL",
+        "GOES COLD"
+      ],
+      "sub": "Paper remembers what people forget.",
+      "metric": "A-17",
+      "metric_label": "EXHIBIT"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "TIMELINE",
+      "headline": [
+        "HOURS DO NOT",
+        "LIE"
+      ],
+      "sub": "Pin the hours. The story connects itself.",
+      "metric": "03:12",
+      "metric_label": "GAP"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "CLOSING",
+      "headline": [
+        "CASE REMAINS",
+        "OPEN"
+      ],
+      "sub": "Some files close. This one waits.",
+      "metric": "OPEN",
+      "metric_label": "STATUS"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

@@ -1,0 +1,65 @@
+{
+  "id": "brutalist-news",
+  "name": "Brutalist News",
+  "layout": "masthead",
+  "texture": "grid",
+  "caption_style": "boxed-news",
+  "motion": "steps",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#ece9e2",
+    "bg2": "#dbd7cc",
+    "text": "#141414",
+    "accent": "#e03a2f",
+    "muted": "#6b6b66"
+  },
+  "typography": {
+    "font": "\"Arial Black\", Arial, sans-serif",
+    "headline_weight": 900
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "BREAKING",
+      "headline": [
+        "THE PRESS",
+        "IS PRINTED"
+      ],
+      "sub": "Extra! Extra! The facts are finally in.",
+      "metric": "5¢",
+      "metric_label": "COVER PRICE"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "MARKETS",
+      "headline": [
+        "NUMBERS GO",
+        "UP AND DOWN"
+      ],
+      "sub": "Panic sells papers. Patience builds wealth.",
+      "metric": "+2.4%",
+      "metric_label": "INDEX"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "WEATHER",
+      "headline": [
+        "CLEAR SKIES",
+        "AHEAD"
+      ],
+      "sub": "No spin. Just the forecast.",
+      "metric": "72°",
+      "metric_label": "TODAY"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

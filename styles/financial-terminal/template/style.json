@@ -1,0 +1,65 @@
+{
+  "id": "financial-terminal",
+  "name": "Financial Terminal",
+  "layout": "chart",
+  "texture": "terminal",
+  "caption_style": "karaoke-bar",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#0a0f0d",
+    "bg2": "#12201a",
+    "text": "#d8f3dc",
+    "accent": "#2ee06f",
+    "muted": "#6f8f7d"
+  },
+  "typography": {
+    "font": "\"Consolas\", monospace",
+    "headline_weight": 700
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "AAPL · 1D",
+      "headline": [
+        "BUY THE",
+        "DIP, STAT"
+      ],
+      "sub": "Discipline beats drama every session.",
+      "metric": "182.4",
+      "metric_label": "LAST"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "PORTFOLIO",
+      "headline": [
+        "RISK IS",
+        "A NUMBER"
+      ],
+      "sub": "Size the position, then hold your nerve.",
+      "metric": "β 1.12",
+      "metric_label": "EXPOSURE"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "CLOSE",
+      "headline": [
+        "UP 2.4%",
+        "ON THE DAY"
+      ],
+      "sub": "Green closes forgive a lot of red mornings.",
+      "metric": "+2.4%",
+      "metric_label": "TODAY"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

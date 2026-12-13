@@ -1,0 +1,65 @@
+{
+  "id": "retro-arcade",
+  "name": "Retro Arcade",
+  "layout": "masthead",
+  "texture": "crt",
+  "caption_style": "word-pop",
+  "motion": "steps",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#12002e",
+    "bg2": "#22034d",
+    "text": "#ffe9ff",
+    "accent": "#ff2e88",
+    "muted": "#8e5bb5"
+  },
+  "typography": {
+    "font": "\"Segoe UI\", Impact, sans-serif",
+    "headline_weight": 900
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "INSERT COIN",
+      "headline": [
+        "HIGH SCORE",
+        "OR GO HOME"
+      ],
+      "sub": "One credit. No continues. Full send.",
+      "metric": "1UP",
+      "metric_label": "PLAYER"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "LEVEL 2",
+      "headline": [
+        "SPEED IS",
+        "THE DIFFICULTY"
+      ],
+      "sub": "The ghosts learned your pattern.",
+      "metric": "LV.2",
+      "metric_label": "SPEED UP"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "GAME OVER",
+      "headline": [
+        "NEW RECORD",
+        "ENTER NAME"
+      ],
+      "sub": "Three letters. Make them count.",
+      "metric": "AAA",
+      "metric_label": "INITIALS"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

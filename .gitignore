@@ -1,0 +1,55 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Local Python TTS virtual environment & bytecode
+/.venv-tts/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Workspace caches (HuggingFace models, uv cache)
+/.cache/
+
+# Local FxckStudio runtime state (WebView2 profile, API keys, studio-key)
+/.fxckstudio/
+
+# Release packaging output & binaries/installers/archives
+/dist/
+*.exe
+*.msi
+*.dll
+*.pdb
+*.zip
+*.7z
+
+# Generated projects (media, renders, QA outputs, local project.json paths)
+/projects/
+
+# Local runtime AI memory state (auto-created on demand)
+/memory/
+
+# Local development history logs & machine-specific runner scripts
+/docs/dev-history/
+
+# Machine-specific MCP config (use .mcp.json.example or `fxckstudio config --client ...`)
+/.mcp.json
+
+# Environment files & local secrets
+.env
+.env.*
+!.env.example
+
+# Logs & temporary files
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

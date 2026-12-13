@@ -1,0 +1,40 @@
+{
+  "id": "kinetic-short",
+  "name": "Kinetic Short",
+  "version": "1.0.0",
+  "blurb": "Crisp 9:16 motion-graphics and kinetic typography Short with deterministic time scrubbing, hf-parent/fp-parent live preview, and non-destructive layer overrides.",
+  "formats": [
+    "short"
+  ],
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "steps": [
+    {
+      "id": "plan",
+      "label": "Write hook & 3-beat script"
+    },
+    {
+      "id": "cues",
+      "label": "Set shot timestamps in scene.js"
+    },
+    {
+      "id": "build",
+      "label": "Style visuals, metrics & motion"
+    },
+    {
+      "id": "check",
+      "label": "Inspect 3x3 contact sheet over MCP"
+    },
+    {
+      "id": "render",
+      "label": "Render via NVENC pipe"
+    },
+    {
+      "id": "qa",
+      "label": "Pass studio_qa_audit gate"
+    }
+  ],
+  "category": "faceless"
+}

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "fxckstudio": {
+      "command": "<STUDIO_ROOT>\\target\\release\\fxckstudio.exe",
+      "args": [
+        "--root",
+        "<STUDIO_ROOT>",
+        "serve",
+        "--project",
+        "demo-short",
+        "--port",
+        "4173"
+      ]
+    }
+  }
+}

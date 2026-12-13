@@ -1,0 +1,22 @@
+[package]
+name = "fp-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "fxckstudio"
+path = "src/main.rs"
+
+[dependencies]
+tao = "0.38"
+wry = "0.58"
+fp-core = { path = "../fp-core" }
+fp-studio = { path = "../fp-studio" }
+fp-render = { path = "../fp-render" }
+fp-qa = { path = "../fp-qa" }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+base64.workspace = true

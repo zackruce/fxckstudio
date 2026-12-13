@@ -1,0 +1,65 @@
+{
+  "id": "space-telemetry",
+  "name": "Space Telemetry",
+  "layout": "terminal",
+  "texture": "grid",
+  "caption_style": "karaoke-bar",
+  "motion": "linear",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#05070d",
+    "bg2": "#0b1220",
+    "text": "#cfe6ff",
+    "accent": "#ffb454",
+    "muted": "#5f7ba6"
+  },
+  "typography": {
+    "font": "\"Consolas\", monospace",
+    "headline_weight": 700
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "T-MINUS 00:10",
+      "headline": [
+        "ALL SYSTEMS",
+        "GO FOR LAUNCH"
+      ],
+      "sub": "Telemetry is green across the board.",
+      "metric": "T-10s",
+      "metric_label": "COUNTDOWN"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "MECO",
+      "headline": [
+        "MAIN ENGINE",
+        "CUTOFF CONFIRMED"
+      ],
+      "sub": "The numbers never blink first.",
+      "metric": "2.1 MN",
+      "metric_label": "THRUST"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "ORBIT",
+      "headline": [
+        "INSERTION",
+        "NOMINAL"
+      ],
+      "sub": "Silence, then cheering in mission control.",
+      "metric": "LEO",
+      "metric_label": "ORBIT"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

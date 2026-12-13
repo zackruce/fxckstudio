@@ -1,0 +1,65 @@
+{
+  "id": "magazine-cover",
+  "name": "Magazine Cover",
+  "layout": "masthead",
+  "texture": "halftone",
+  "caption_style": "boxed-news",
+  "motion": "steps",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#f4f1ea",
+    "bg2": "#e6e0d2",
+    "text": "#16130e",
+    "accent": "#d90429",
+    "muted": "#7d7663"
+  },
+  "typography": {
+    "font": "\"Arial Black\", Arial, sans-serif",
+    "headline_weight": 900
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "ISSUE 128",
+      "headline": [
+        "THE IDEA",
+        "ISSUE"
+      ],
+      "sub": "One hundred pages of people who shipped.",
+      "metric": "128",
+      "metric_label": "PAGES"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "COVER STORY",
+      "headline": [
+        "BUILT, NOT",
+        "BORN"
+      ],
+      "sub": "Talent is a practice with a deadline.",
+      "metric": "EXCL.",
+      "metric_label": "STORY"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "OUT NOW",
+      "headline": [
+        "GET YOUR",
+        "COPY"
+      ],
+      "sub": "Read it before everyone quotes it.",
+      "metric": "NOW",
+      "metric_label": "ON SALE"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

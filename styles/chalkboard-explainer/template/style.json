@@ -1,0 +1,65 @@
+{
+  "id": "chalkboard-explainer",
+  "name": "Chalkboard Explainer",
+  "layout": "editorial",
+  "texture": "grain",
+  "caption_style": "serif-fade",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#22301f",
+    "bg2": "#2d4029",
+    "text": "#f4f1e6",
+    "accent": "#f2c14e",
+    "muted": "#a9b39a"
+  },
+  "typography": {
+    "font": "Georgia, serif",
+    "headline_weight": 700
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "LESSON 4 — TODAY",
+      "headline": [
+        "WHY THINGS",
+        "FALL DOWN"
+      ],
+      "sub": "Gravity is just a suggestion with good PR.",
+      "metric": "9.8",
+      "metric_label": "M/S²"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "STEP TWO",
+      "headline": [
+        "FRICTION",
+        "IS A TAX"
+      ],
+      "sub": "Every system pays it. Plan for it.",
+      "metric": "×0.9",
+      "metric_label": "EFFICIENCY"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "HOMEWORK",
+      "headline": [
+        "WRITE IT",
+        "ONCE, CLEARLY"
+      ],
+      "sub": "If you cannot explain it, you do not own it.",
+      "metric": "A+",
+      "metric_label": "GRADE"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

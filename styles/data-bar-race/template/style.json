@@ -1,0 +1,92 @@
+{
+  "id": "data-bar-race",
+  "name": "Data Bar Race",
+  "layout": "chart",
+  "texture": "grid",
+  "caption_style": "bold-highlight",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#0d1117",
+    "bg2": "#161b24",
+    "text": "#e6edf3",
+    "accent": "#58a6ff",
+    "muted": "#7d8590"
+  },
+  "typography": {
+    "font": "\"Segoe UI\", sans-serif",
+    "headline_weight": 800
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "SEASON TOTALS",
+      "headline": [
+        "WHO TAKES",
+        "THE LEAD?"
+      ],
+      "sub": "Five contenders, one chasing pack.",
+      "metric": "Q4",
+      "metric_label": "FINAL"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "THE SURGE",
+      "headline": [
+        "LATE POINTS",
+        "CHANGE EVERYTHING"
+      ],
+      "sub": "Momentum is a statistic too.",
+      "metric": "+18",
+      "metric_label": "RUN"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "PHOTO FINISH",
+      "headline": [
+        "DECIDED BY",
+        "0.04 SECONDS"
+      ],
+      "sub": "The chart remembers what fans argue about.",
+      "metric": "0.04s",
+      "metric_label": "MARGIN"
+    }
+  ],
+  "sfx_cue_s": 1.5,
+  "hook": {
+    "bars": [
+      0.4,
+      0.7,
+      0.55,
+      0.9,
+      0.62
+    ]
+  },
+  "body": {
+    "bars": [
+      0.75,
+      0.5,
+      0.95,
+      0.6,
+      0.85
+    ]
+  },
+  "close": {
+    "bars": [
+      0.92,
+      0.88,
+      0.7,
+      1.0,
+      0.9
+    ]
+  }
+}

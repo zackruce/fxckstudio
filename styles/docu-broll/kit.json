@@ -1,0 +1,48 @@
+{
+  "id": "docu-broll",
+  "name": "Documentary B-Roll Short",
+  "version": "1.0.0",
+  "blurb": "Documentary and commentary B-roll Short built on real imported media plates: full-bleed Ken Burns zoom/pan shots inside a crisp comic-ink viewport frame, bold split-hook headline bar, film grain and lower-third vignette, and word-synced captions from data/words.json — with a rich editorial placeholder plate until assets are imported.",
+  "formats": [
+    "short"
+  ],
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 12.0,
+  "steps": [
+    {
+      "id": "plan",
+      "label": "Write hook & narration script"
+    },
+    {
+      "id": "assets",
+      "label": "Import plates via asset_import (assets/)"
+    },
+    {
+      "id": "voice",
+      "label": "Voice & word timing (data/words.json)"
+    },
+    {
+      "id": "cues",
+      "label": "Configure manifest.json shots & Ken Burns"
+    },
+    {
+      "id": "build",
+      "label": "Build plates, headline bar & captions"
+    },
+    {
+      "id": "sound",
+      "label": "Mix voice, music & @sfx hits (audio_mix)"
+    },
+    {
+      "id": "render",
+      "label": "Render MP4 (png master, workers=3)"
+    },
+    {
+      "id": "qa",
+      "label": "Pass studio_qa_audit gate"
+    }
+  ],
+  "category": "faceless"
+}

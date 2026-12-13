@@ -1,0 +1,65 @@
+{
+  "id": "noir-comic",
+  "name": "Noir Comic",
+  "layout": "masthead",
+  "texture": "halftone",
+  "caption_style": "comic-callout",
+  "motion": "steps",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#101014",
+    "bg2": "#1b1b22",
+    "text": "#f2ede4",
+    "accent": "#e8b93e",
+    "muted": "#8e8e98"
+  },
+  "typography": {
+    "font": "\"Comic Sans MS\", \"Segoe UI\", sans-serif",
+    "headline_weight": 900
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "CASE FILE 07",
+      "headline": [
+        "THE CITY",
+        "NEVER SLEEPS"
+      ],
+      "sub": "Rain, neon, and one loose thread.",
+      "metric": "07",
+      "metric_label": "CASE NO."
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "THE SUSPECT",
+      "headline": [
+        "LIES IN",
+        "PLAIN SIGHT"
+      ],
+      "sub": "Every panel hides the next clue.",
+      "metric": "0.32",
+      "metric_label": "SCENE CUT"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "THE VERDICT",
+      "headline": [
+        "TRUTH IN",
+        "THE SHADOWS"
+      ],
+      "sub": "Case closed when the frame proves it.",
+      "metric": "PROOF",
+      "metric_label": "EVIDENCE"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

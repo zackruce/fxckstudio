@@ -1,0 +1,48 @@
+{
+  "id": "diorama-3d",
+  "name": "3D Isometric Diorama",
+  "version": "1.0.0",
+  "blurb": "Zero-CDN 3D isometric diorama stage in Canvas 2D: a real perspective camera orbits and pushes in over a floating multi-tier plinth with rising comparison pillars and tilted floating screens, finished with comic-ink outlines and word-synced captions.",
+  "formats": [
+    "short"
+  ],
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 12.0,
+  "steps": [
+    {
+      "id": "plan",
+      "label": "Write hook & story beats"
+    },
+    {
+      "id": "voice",
+      "label": "Voice & word timing (data/words.json)"
+    },
+    {
+      "id": "cues",
+      "label": "Set shot timestamps & push-ins"
+    },
+    {
+      "id": "build",
+      "label": "Build 3D diorama & captions"
+    },
+    {
+      "id": "check",
+      "label": "Inspect contact sheet over MCP"
+    },
+    {
+      "id": "sound",
+      "label": "Mix stems (audio_mix) & loudness"
+    },
+    {
+      "id": "render",
+      "label": "Render MP4 (png or jpeg draft)"
+    },
+    {
+      "id": "qa",
+      "label": "Pass studio_qa_audit gate"
+    }
+  ],
+  "category": "faceless"
+}

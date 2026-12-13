@@ -1,0 +1,65 @@
+{
+  "id": "lamplit-ink",
+  "name": "Lamplit Ink",
+  "layout": "quote",
+  "texture": "vignette",
+  "caption_style": "serif-fade",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#171208",
+    "bg2": "#241a0d",
+    "text": "#f3e6c8",
+    "accent": "#e0a83e",
+    "muted": "#9a855e"
+  },
+  "typography": {
+    "font": "Georgia, serif",
+    "headline_weight": 600
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "MIDNIGHT OIL",
+      "headline": [
+        "WRITE UNTIL",
+        "THE LAMP COOLS"
+      ],
+      "sub": "Good sentences are shy. Wait for them.",
+      "metric": "23:47",
+      "metric_label": "TIME"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "INK & PAPER",
+      "headline": [
+        "OLD TOOLS",
+        "TRUE LINES"
+      ],
+      "sub": "The nib knows things the keyboard forgot.",
+      "metric": "FINE",
+      "metric_label": "NIB"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "LAST PAGE",
+      "headline": [
+        "FINISH THE",
+        "CHAPTER TONIGHT"
+      ],
+      "sub": "Sleep is also an editor. Respect it.",
+      "metric": "FIN",
+      "metric_label": "PAGE"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

@@ -1,0 +1,40 @@
+{
+  "id": "carousel-tech-deck",
+  "name": "Carousel Tech Deck",
+  "version": "1.0.0",
+  "blurb": "Tech deck: terminal slides, deploy logs as narrative, green checks.",
+  "formats": [
+    "carousel"
+  ],
+  "width": 1080,
+  "height": 1350,
+  "fps": 30,
+  "duration_s": 6.0,
+  "category": "carousel",
+  "steps": [
+    {
+      "id": "plan",
+      "label": "Outline slide-by-slide story"
+    },
+    {
+      "id": "build",
+      "label": "Write slides[] in style.json"
+    },
+    {
+      "id": "check",
+      "label": "Inspect every slide (preview_seek t=0..n)"
+    },
+    {
+      "id": "export",
+      "label": "Export slide PNGs (POST /api/carousel/export)"
+    },
+    {
+      "id": "render",
+      "label": "Render swipe video (optional)"
+    },
+    {
+      "id": "qa",
+      "label": "Pass studio_qa_audit gate"
+    }
+  ]
+}

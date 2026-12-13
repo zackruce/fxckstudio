@@ -1,0 +1,65 @@
+{
+  "id": "editor-split-headline",
+  "name": "Editor Split Headline",
+  "layout": "split",
+  "texture": "grid",
+  "caption_style": "bold-highlight",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#101116",
+    "bg2": "#1b1c24",
+    "text": "#f5f5f7",
+    "accent": "#5ac8fa",
+    "muted": "#8e8e98"
+  },
+  "typography": {
+    "font": "\"Segoe UI\", Impact, sans-serif",
+    "headline_weight": 900
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "THE STAT",
+      "headline": [
+        "85% WATCH",
+        "WITH SOUND OFF"
+      ],
+      "sub": "Proof the captions are the product.",
+      "metric": "85%",
+      "metric_label": "MUTED"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "THE HEADLINE",
+      "headline": [
+        "SAYS IT",
+        "OUT LOUD"
+      ],
+      "sub": "Motion makes mute viewers lean in.",
+      "metric": "1ST",
+      "metric_label": "RESULT"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "THE FIX",
+      "headline": [
+        "CAPTIONS",
+        "EVERYWHERE"
+      ],
+      "sub": "No viewer left reading lips.",
+      "metric": "100%",
+      "metric_label": "COVERAGE"
+    }
+  ],
+  "sfx_cue_s": 2.0
+}

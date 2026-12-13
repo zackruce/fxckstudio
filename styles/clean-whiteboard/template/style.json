@@ -1,0 +1,65 @@
+{
+  "id": "clean-whiteboard",
+  "name": "Clean Whiteboard",
+  "layout": "editorial",
+  "texture": "grid",
+  "caption_style": "minimal-sub",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#f7f8f7",
+    "bg2": "#eef1ee",
+    "text": "#1d2521",
+    "accent": "#1f7a5c",
+    "muted": "#748078"
+  },
+  "typography": {
+    "font": "\"Segoe UI\", sans-serif",
+    "headline_weight": 700
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "TODAY'S PLAN",
+      "headline": [
+        "ONE GOAL",
+        "THREE STEPS"
+      ],
+      "sub": "Write it down or it did not happen.",
+      "metric": "3",
+      "metric_label": "STEPS"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "STEP ONE",
+      "headline": [
+        "START BEFORE",
+        "YOU FEEL READY"
+      ],
+      "sub": "Momentum beats preparation theater.",
+      "metric": "10m",
+      "metric_label": "TODAY"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "REVIEW",
+      "headline": [
+        "CROSS IT OFF",
+        "IN GREEN"
+      ],
+      "sub": "Checked boxes compound into confidence.",
+      "metric": "DONE",
+      "metric_label": "BY 6PM"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

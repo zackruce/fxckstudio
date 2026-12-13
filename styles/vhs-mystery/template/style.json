@@ -1,0 +1,65 @@
+{
+  "id": "vhs-mystery",
+  "name": "VHS Mystery",
+  "layout": "masthead",
+  "texture": "crt",
+  "caption_style": "minimal-sub",
+  "motion": "pulse",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#17131f",
+    "bg2": "#241a33",
+    "text": "#efe9ff",
+    "accent": "#c77dff",
+    "muted": "#9d8fb8"
+  },
+  "typography": {
+    "font": "\"Courier New\", monospace",
+    "headline_weight": 700
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "PLAY ▶ SP 0:00:00",
+      "headline": [
+        "DO NOT",
+        "REWIND"
+      ],
+      "sub": "Some tapes were never meant to be watched twice.",
+      "metric": "1987",
+      "metric_label": "TAPE DATE"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "TRACKING...",
+      "headline": [
+        "THE FIGURE",
+        "STAYS STILL"
+      ],
+      "sub": "Freeze-frame the moment it moves.",
+      "metric": "00:13",
+      "metric_label": "TIMECODE"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "EJECT",
+      "headline": [
+        "SOMEONE ELSE",
+        "WATCHED THIS"
+      ],
+      "sub": "The label is in your handwriting.",
+      "metric": "END",
+      "metric_label": "OF TAPE"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

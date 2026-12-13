@@ -1,0 +1,56 @@
+{
+  "id": "carousel-blueprint-steps",
+  "name": "Carousel Blueprint Steps",
+  "layout": "slides",
+  "texture": "blueprint",
+  "caption_style": "karaoke-bar",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1350,
+  "fps": 30,
+  "duration_s": 6.0,
+  "palette": {
+    "bg": "#0b2a4a",
+    "bg2": "#103a63",
+    "text": "#dceeff",
+    "accent": "#5ac8fa",
+    "muted": "#7fb2d9"
+  },
+  "typography": {
+    "font": "\"Consolas\", monospace",
+    "headline_weight": 700
+  },
+  "slides": [
+    {
+      "kicker": "BUILD IT STEP BY STEP",
+      "headline": "Step 0: measure twice.",
+      "body": "Slide 1 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "BUILD IT STEP BY STEP",
+      "headline": "Step 1: cut once.",
+      "body": "Slide 2 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "BUILD IT STEP BY STEP",
+      "headline": "Step 2: assemble dry-fit.",
+      "body": "Slide 3 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "BUILD IT STEP BY STEP",
+      "headline": "Step 3: torque to spec.",
+      "body": "Slide 4 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "BUILD IT STEP BY STEP",
+      "headline": "Step 4: inspect every joint.",
+      "body": "Slide 5 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    },
+    {
+      "kicker": "BUILD IT STEP BY STEP",
+      "headline": "Step 5: sign the drawing.",
+      "body": "Slide 6 of 6. One idea, stated plainly. Rewrite this body line in style.json for your deck."
+    }
+  ],
+  "sfx_cue_s": 1.0
+}

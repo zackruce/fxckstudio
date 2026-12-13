@@ -1,0 +1,65 @@
+{
+  "id": "editor-docu-lower-third",
+  "name": "Editor Docu Lower-Third",
+  "layout": "lower-third",
+  "texture": "cinematic",
+  "caption_style": "boxed-news",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#12100d",
+    "bg2": "#1d1912",
+    "text": "#f0e6d2",
+    "accent": "#c9a86a",
+    "muted": "#9a8b74"
+  },
+  "typography": {
+    "font": "Georgia, serif",
+    "headline_weight": 600
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "DR. ARCHIVE SAYS",
+      "headline": [
+        "THE RECORDS",
+        "ARE CLEAR"
+      ],
+      "sub": "Documents over drama, every time.",
+      "metric": "EST.90",
+      "metric_label": "ARCHIVE"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "EVIDENCE",
+      "headline": [
+        "DATED, SIGNED",
+        "AND FILED"
+      ],
+      "sub": "Provenance is the whole point.",
+      "metric": "EXH.1",
+      "metric_label": "PRIMARY"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "CONCLUSION",
+      "headline": [
+        "THE FOOTAGE",
+        "AGREES"
+      ],
+      "sub": "B-roll plus receipts equals trust.",
+      "metric": "✓",
+      "metric_label": "SOURCED"
+    }
+  ],
+  "sfx_cue_s": 2.0
+}

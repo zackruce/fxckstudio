@@ -1,0 +1,65 @@
+{
+  "id": "pastel-pop",
+  "name": "Pastel Pop",
+  "layout": "masthead",
+  "texture": "halftone",
+  "caption_style": "comic-callout",
+  "motion": "pulse",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#fff3f8",
+    "bg2": "#ffe0ee",
+    "text": "#5b2a4a",
+    "accent": "#ff5d8f",
+    "muted": "#b58aa5"
+  },
+  "typography": {
+    "font": "\"Segoe UI\", sans-serif",
+    "headline_weight": 900
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "POP!",
+      "headline": [
+        "SPRINKLES",
+        "EVERYWHERE"
+      ],
+      "sub": "Serious is a flavor. This is not that flavor.",
+      "metric": "★",
+      "metric_label": "MOOD"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "SO SWEET",
+      "headline": [
+        "SUGAR HIGH",
+        "GUARANTEED"
+      ],
+      "sub": "Warning: may cause smiling.",
+      "metric": "100%",
+      "metric_label": "SWEET"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "ENCORE",
+      "headline": [
+        "ONE MORE",
+        "SCOOP"
+      ],
+      "sub": "Save room. There is always room.",
+      "metric": "YUM",
+      "metric_label": "VERDICT"
+    }
+  ],
+  "sfx_cue_s": 1.5
+}

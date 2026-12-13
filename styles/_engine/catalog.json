@@ -1,0 +1,2206 @@
+{
+  "engine": "styles/_engine/runtime.js",
+  "style_count": 48,
+  "styles": [
+    {
+      "id": "blueprint-tech",
+      "name": "Blueprint Tech",
+      "version": "1.0.0",
+      "blurb": "Engineering blueprint: drafted grids, cyan terminal type, measured callouts.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "brutalist-news",
+      "name": "Brutalist News",
+      "version": "1.0.0",
+      "blurb": "Brutalist front page: off-white paper, black ink blocks, red breaking-news bars.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "carousel-blueprint-steps",
+      "name": "Carousel Blueprint Steps",
+      "version": "1.0.0",
+      "blurb": "Blueprint steps: drafted slide plans, measured instructions, pass inspection.",
+      "formats": [
+        "carousel"
+      ],
+      "width": 1080,
+      "height": 1350,
+      "fps": 30,
+      "duration_s": 6.0,
+      "category": "carousel",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Outline slide-by-slide story"
+        },
+        {
+          "id": "build",
+          "label": "Write slides[] in style.json"
+        },
+        {
+          "id": "check",
+          "label": "Inspect every slide (preview_seek t=0..n)"
+        },
+        {
+          "id": "export",
+          "label": "Export slide PNGs (POST /api/carousel/export)"
+        },
+        {
+          "id": "render",
+          "label": "Render swipe video (optional)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "carousel-bold-hooks",
+      "name": "Carousel Bold Hooks",
+      "version": "1.0.0",
+      "blurb": "Bold hooks: black pages, hazard-yellow type, stop-the-thumb headlines.",
+      "formats": [
+        "carousel"
+      ],
+      "width": 1080,
+      "height": 1350,
+      "fps": 30,
+      "duration_s": 6.0,
+      "category": "carousel",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Outline slide-by-slide story"
+        },
+        {
+          "id": "build",
+          "label": "Write slides[] in style.json"
+        },
+        {
+          "id": "check",
+          "label": "Inspect every slide (preview_seek t=0..n)"
+        },
+        {
+          "id": "export",
+          "label": "Export slide PNGs (POST /api/carousel/export)"
+        },
+        {
+          "id": "render",
+          "label": "Render swipe video (optional)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "carousel-case-study",
+      "name": "Carousel Case Study",
+      "version": "1.0.0",
+      "blurb": "Case study deck: problem, intervention, evidence — in swipe order.",
+      "formats": [
+        "carousel"
+      ],
+      "width": 1080,
+      "height": 1350,
+      "fps": 30,
+      "duration_s": 6.0,
+      "category": "carousel",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Outline slide-by-slide story"
+        },
+        {
+          "id": "build",
+          "label": "Write slides[] in style.json"
+        },
+        {
+          "id": "check",
+          "label": "Inspect every slide (preview_seek t=0..n)"
+        },
+        {
+          "id": "export",
+          "label": "Export slide PNGs (POST /api/carousel/export)"
+        },
+        {
+          "id": "render",
+          "label": "Render swipe video (optional)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "carousel-checklist",
+      "name": "Carousel Checklist",
+      "version": "1.0.0",
+      "blurb": "Checklist deck: tick-box slides, launch-day order, done means done.",
+      "formats": [
+        "carousel"
+      ],
+      "width": 1080,
+      "height": 1350,
+      "fps": 30,
+      "duration_s": 6.0,
+      "category": "carousel",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Outline slide-by-slide story"
+        },
+        {
+          "id": "build",
+          "label": "Write slides[] in style.json"
+        },
+        {
+          "id": "check",
+          "label": "Inspect every slide (preview_seek t=0..n)"
+        },
+        {
+          "id": "export",
+          "label": "Export slide PNGs (POST /api/carousel/export)"
+        },
+        {
+          "id": "render",
+          "label": "Render swipe video (optional)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "carousel-clean-swipe",
+      "name": "Carousel Clean Swipe",
+      "version": "1.0.0",
+      "blurb": "Clean swipe deck: white slides, black ink type, one idea per card.",
+      "formats": [
+        "carousel"
+      ],
+      "width": 1080,
+      "height": 1350,
+      "fps": 30,
+      "duration_s": 6.0,
+      "category": "carousel",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Outline slide-by-slide story"
+        },
+        {
+          "id": "build",
+          "label": "Write slides[] in style.json"
+        },
+        {
+          "id": "check",
+          "label": "Inspect every slide (preview_seek t=0..n)"
+        },
+        {
+          "id": "export",
+          "label": "Export slide PNGs (POST /api/carousel/export)"
+        },
+        {
+          "id": "render",
+          "label": "Render swipe video (optional)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "carousel-compare-ab",
+      "name": "Carousel Compare A/B",
+      "version": "1.0.0",
+      "blurb": "Compare A/B deck: version versus version, verdict on the final slide.",
+      "formats": [
+        "carousel"
+      ],
+      "width": 1080,
+      "height": 1350,
+      "fps": 30,
+      "duration_s": 6.0,
+      "category": "carousel",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Outline slide-by-slide story"
+        },
+        {
+          "id": "build",
+          "label": "Write slides[] in style.json"
+        },
+        {
+          "id": "check",
+          "label": "Inspect every slide (preview_seek t=0..n)"
+        },
+        {
+          "id": "export",
+          "label": "Export slide PNGs (POST /api/carousel/export)"
+        },
+        {
+          "id": "render",
+          "label": "Render swipe video (optional)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "carousel-dark-data",
+      "name": "Carousel Dark Data",
+      "version": "1.0.0",
+      "blurb": "Dark data deck: midnight slides, glowing numbers, chart-first storytelling.",
+      "formats": [
+        "carousel"
+      ],
+      "width": 1080,
+      "height": 1350,
+      "fps": 30,
+      "duration_s": 6.0,
+      "category": "carousel",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Outline slide-by-slide story"
+        },
+        {
+          "id": "build",
+          "label": "Write slides[] in style.json"
+        },
+        {
+          "id": "check",
+          "label": "Inspect every slide (preview_seek t=0..n)"
+        },
+        {
+          "id": "export",
+          "label": "Export slide PNGs (POST /api/carousel/export)"
+        },
+        {
+          "id": "render",
+          "label": "Render swipe video (optional)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "carousel-editorial-thread",
+      "name": "Carousel Editorial Thread",
+      "version": "1.0.0",
+      "blurb": "Editorial thread: newspaper column slides that read like a Sunday essay.",
+      "formats": [
+        "carousel"
+      ],
+      "width": 1080,
+      "height": 1350,
+      "fps": 30,
+      "duration_s": 6.0,
+      "category": "carousel",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Outline slide-by-slide story"
+        },
+        {
+          "id": "build",
+          "label": "Write slides[] in style.json"
+        },
+        {
+          "id": "check",
+          "label": "Inspect every slide (preview_seek t=0..n)"
+        },
+        {
+          "id": "export",
+          "label": "Export slide PNGs (POST /api/carousel/export)"
+        },
+        {
+          "id": "render",
+          "label": "Render swipe video (optional)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "carousel-paper-notes",
+      "name": "Carousel Paper Notes",
+      "version": "1.0.0",
+      "blurb": "Paper notes: index-card slides, typewriter type, margins worth reading.",
+      "formats": [
+        "carousel"
+      ],
+      "width": 1080,
+      "height": 1350,
+      "fps": 30,
+      "duration_s": 6.0,
+      "category": "carousel",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Outline slide-by-slide story"
+        },
+        {
+          "id": "build",
+          "label": "Write slides[] in style.json"
+        },
+        {
+          "id": "check",
+          "label": "Inspect every slide (preview_seek t=0..n)"
+        },
+        {
+          "id": "export",
+          "label": "Export slide PNGs (POST /api/carousel/export)"
+        },
+        {
+          "id": "render",
+          "label": "Render swipe video (optional)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "carousel-quote-mag",
+      "name": "Carousel Quote Mag",
+      "version": "1.0.0",
+      "blurb": "Quote magazine: framed aphorisms, luxury restraint, shareable one-liners.",
+      "formats": [
+        "carousel"
+      ],
+      "width": 1080,
+      "height": 1350,
+      "fps": 30,
+      "duration_s": 6.0,
+      "category": "carousel",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Outline slide-by-slide story"
+        },
+        {
+          "id": "build",
+          "label": "Write slides[] in style.json"
+        },
+        {
+          "id": "check",
+          "label": "Inspect every slide (preview_seek t=0..n)"
+        },
+        {
+          "id": "export",
+          "label": "Export slide PNGs (POST /api/carousel/export)"
+        },
+        {
+          "id": "render",
+          "label": "Render swipe video (optional)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "carousel-storybook",
+      "name": "Carousel Storybook",
+      "version": "1.0.0",
+      "blurb": "Storybook deck: warm clay pages, bedtime-arc slides, gentle morals.",
+      "formats": [
+        "carousel"
+      ],
+      "width": 1080,
+      "height": 1350,
+      "fps": 30,
+      "duration_s": 6.0,
+      "category": "carousel",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Outline slide-by-slide story"
+        },
+        {
+          "id": "build",
+          "label": "Write slides[] in style.json"
+        },
+        {
+          "id": "check",
+          "label": "Inspect every slide (preview_seek t=0..n)"
+        },
+        {
+          "id": "export",
+          "label": "Export slide PNGs (POST /api/carousel/export)"
+        },
+        {
+          "id": "render",
+          "label": "Render swipe video (optional)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "carousel-tech-deck",
+      "name": "Carousel Tech Deck",
+      "version": "1.0.0",
+      "blurb": "Tech deck: terminal slides, deploy logs as narrative, green checks.",
+      "formats": [
+        "carousel"
+      ],
+      "width": 1080,
+      "height": 1350,
+      "fps": 30,
+      "duration_s": 6.0,
+      "category": "carousel",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Outline slide-by-slide story"
+        },
+        {
+          "id": "build",
+          "label": "Write slides[] in style.json"
+        },
+        {
+          "id": "check",
+          "label": "Inspect every slide (preview_seek t=0..n)"
+        },
+        {
+          "id": "export",
+          "label": "Export slide PNGs (POST /api/carousel/export)"
+        },
+        {
+          "id": "render",
+          "label": "Render swipe video (optional)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "chalkboard-explainer",
+      "name": "Chalkboard Explainer",
+      "version": "1.0.0",
+      "blurb": "Chalkboard lesson: green-board grain, chalk-yellow underlines, calm serif explanations.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "cinematic-letterbox",
+      "name": "Cinematic Letterbox",
+      "version": "1.0.0",
+      "blurb": "Cinematic letterbox: black bars, filmic contrast, quiet subtitles, patient pacing.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "clay-cards",
+      "name": "Clay Cards",
+      "version": "1.0.0",
+      "blurb": "Soft clay cards: warm matte tones, chunky rounded type energy, friendly pops.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "clean-whiteboard",
+      "name": "Clean Whiteboard",
+      "version": "1.0.0",
+      "blurb": "Clean whiteboard: bright planning grid, marker-green notes, zero clutter.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "courtroom-sketch",
+      "name": "Courtroom Sketch",
+      "version": "1.0.0",
+      "blurb": "Courtroom sketch: pencil-paper tones, testimony timeline, sketched verdicts.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "crime-dossier",
+      "name": "Crime Dossier",
+      "version": "1.0.0",
+      "blurb": "Evidence dossier: case-photo grain, red string timeline, stamped verdicts.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "dark-academia",
+      "name": "Dark Academia",
+      "version": "1.0.0",
+      "blurb": "Dark academia: candlelit browns, brass rules, Latin-quiet serif declarations.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "data-bar-race",
+      "name": "Data Bar Race",
+      "version": "1.0.0",
+      "blurb": "Animated bar race: quarters surge up the chart while the narration calls the laps.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "diorama-3d",
+      "name": "3D Isometric Diorama",
+      "version": "1.0.0",
+      "blurb": "Zero-CDN 3D isometric diorama stage in Canvas 2D: a real perspective camera orbits and pushes in over a floating multi-tier plinth with rising comparison pillars and tilted floating screens, finished with comic-ink outlines and word-synced captions.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 12.0,
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & story beats"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & push-ins"
+        },
+        {
+          "id": "build",
+          "label": "Build 3D diorama & captions"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ],
+      "category": "faceless"
+    },
+    {
+      "id": "docu-broll",
+      "name": "Documentary B-Roll Short",
+      "version": "1.0.0",
+      "blurb": "Documentary and commentary B-roll Short built on real imported media plates: full-bleed Ken Burns zoom/pan shots inside a crisp comic-ink viewport frame, bold split-hook headline bar, film grain and lower-third vignette, and word-synced captions from data/words.json — with a rich editorial placeholder plate until assets are imported.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 12.0,
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & narration script"
+        },
+        {
+          "id": "assets",
+          "label": "Import plates via asset_import (assets/)"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Configure manifest.json shots & Ken Burns"
+        },
+        {
+          "id": "build",
+          "label": "Build plates, headline bar & captions"
+        },
+        {
+          "id": "sound",
+          "label": "Mix voice, music & @sfx hits (audio_mix)"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png master, workers=3)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ],
+      "category": "faceless"
+    },
+    {
+      "id": "editor-bold-pop",
+      "name": "Editor Bold Pop",
+      "version": "1.0.0",
+      "blurb": "Bold pop captions: every spoken word lands big, yellow, and impossible to miss.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "ai-editor",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "editor-clean-subs",
+      "name": "Editor Clean Subs",
+      "version": "1.0.0",
+      "blurb": "Clean subtitles: quiet lower-third captions that never fight the picture.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "ai-editor",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "editor-docu-lower-third",
+      "name": "Editor Docu Lower-Third",
+      "version": "1.0.0",
+      "blurb": "Documentary lower-thirds: name bars and boxed-news captions with gravitas.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "ai-editor",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "editor-kinetic-hook",
+      "name": "Editor Kinetic Hook",
+      "version": "1.0.0",
+      "blurb": "Kinetic hook editor: three-second cold opens with highlighted spoken hooks.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "ai-editor",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "editor-minimal-serif",
+      "name": "Editor Minimal Serif",
+      "version": "1.0.0",
+      "blurb": "Minimal serif editor: whisper-quiet captions for essays, interviews, and films.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "ai-editor",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "editor-split-headline",
+      "name": "Editor Split Headline",
+      "version": "1.0.0",
+      "blurb": "Split headline editor: stat panel versus spoken headline, side by side.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "ai-editor",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "financial-terminal",
+      "name": "Financial Terminal",
+      "version": "1.0.0",
+      "blurb": "Trading-floor terminal: phosphor green on black, live-chart bars, ticker discipline.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "glitch-signal",
+      "name": "Glitch Signal",
+      "version": "1.0.0",
+      "blurb": "Glitch broadcast: broken-signal CRT texture, electric-green word pops.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "kinetic-short",
+      "name": "Kinetic Short",
+      "version": "1.0.0",
+      "blurb": "Crisp 9:16 motion-graphics and kinetic typography Short with deterministic time scrubbing, hf-parent/fp-parent live preview, and non-destructive layer overrides.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & 3-beat script"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps in scene.js"
+        },
+        {
+          "id": "build",
+          "label": "Style visuals, metrics & motion"
+        },
+        {
+          "id": "check",
+          "label": "Inspect 3x3 contact sheet over MCP"
+        },
+        {
+          "id": "render",
+          "label": "Render via NVENC pipe"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ],
+      "category": "faceless"
+    },
+    {
+      "id": "lamplit-ink",
+      "name": "Lamplit Ink",
+      "version": "1.0.0",
+      "blurb": "Lamplit ink: amber-dark study tones, fountain-pen serifs, midnight chapters.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "luxury-editorial",
+      "name": "Luxury Editorial",
+      "version": "1.0.0",
+      "blurb": "Luxury editorial: near-black pages, brass accents, couture serif restraint.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "magazine-cover",
+      "name": "Magazine Cover",
+      "version": "1.0.0",
+      "blurb": "Newsstand cover: cover-lines energy, masthead confidence, barcode modernity.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "manga-halftone",
+      "name": "Manga Halftone",
+      "version": "1.0.0",
+      "blurb": "Manga page: screentone halftone, ink-black speed lines energy, red impact captions.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "minimal-keynote",
+      "name": "Minimal Keynote",
+      "version": "1.0.0",
+      "blurb": "Minimal keynote: vast negative space, one idea per frame, white-on-charcoal calm.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "noir-comic",
+      "name": "Noir Comic",
+      "version": "1.0.0",
+      "blurb": "Hard-boiled noir comic: halftone dots, ink-yellow accents, speech-bubble captions.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "pastel-pop",
+      "name": "Pastel Pop",
+      "version": "1.0.0",
+      "blurb": "Pastel pop: candy halftone, bubblegum type, unapologetic joy.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "polaroid-memory",
+      "name": "Polaroid Memory",
+      "version": "1.0.0",
+      "blurb": "Polaroid memory: faded warm instant-film tones, handwritten quote framing.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "retro-arcade",
+      "name": "Retro Arcade",
+      "version": "1.0.0",
+      "blurb": "Retro arcade cabinet: CRT glow, hot-pink pixel energy, insert-coin urgency.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "space-telemetry",
+      "name": "Space Telemetry",
+      "version": "1.0.0",
+      "blurb": "Mission telemetry: orbital grid, amber downlink type, countdown discipline.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "split-debate",
+      "name": "Split Debate",
+      "version": "1.0.0",
+      "blurb": "Split-screen debate: thesis versus antithesis, big stat panel against the argument.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "story-card",
+      "name": "Editorial Story Card",
+      "version": "1.0.0",
+      "blurb": "Dark-editorial 9:16 story card on paper grain: bold ink headline callouts, smooth deterministic camera push-ins per shot, and word-synced kinetic captions timed from data/words.json.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 12.0,
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & story beats"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & push-ins"
+        },
+        {
+          "id": "build",
+          "label": "Build editorial cards & captions"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ],
+      "category": "faceless"
+    },
+    {
+      "id": "timeline-chronicle",
+      "name": "Timeline Chronicle",
+      "version": "1.0.0",
+      "blurb": "Chronicle timeline: archival paper, era markers marching across the frame.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "vhs-mystery",
+      "name": "VHS Mystery",
+      "version": "1.0.0",
+      "blurb": "Found-tape VHS mystery: CRT scanlines, tracking glow, timestamp captions.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    },
+    {
+      "id": "warm-parchment",
+      "name": "Warm Parchment",
+      "version": "1.0.0",
+      "blurb": "Handwritten parchment: warm paper grain, sepia ink, slow editorial fades.",
+      "formats": [
+        "short"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 10.0,
+      "category": "faceless",
+      "steps": [
+        {
+          "id": "plan",
+          "label": "Write hook & script"
+        },
+        {
+          "id": "voice",
+          "label": "Voice & word timing (data/words.json)"
+        },
+        {
+          "id": "cues",
+          "label": "Set shot timestamps & pacing"
+        },
+        {
+          "id": "build",
+          "label": "Build scenes (style.json recipe)"
+        },
+        {
+          "id": "check",
+          "label": "Inspect contact sheet over MCP"
+        },
+        {
+          "id": "sound",
+          "label": "Mix stems (audio_mix) & loudness"
+        },
+        {
+          "id": "render",
+          "label": "Render MP4 (png or jpeg draft)"
+        },
+        {
+          "id": "qa",
+          "label": "Pass studio_qa_audit gate"
+        }
+      ]
+    }
+  ]
+}

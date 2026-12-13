@@ -1,0 +1,65 @@
+{
+  "id": "editor-kinetic-hook",
+  "name": "Editor Kinetic Hook",
+  "layout": "masthead",
+  "texture": "cinematic",
+  "caption_style": "bold-highlight",
+  "motion": "ease-out",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 10.0,
+  "palette": {
+    "bg": "#0b0b0d",
+    "bg2": "#151518",
+    "text": "#f5f5f7",
+    "accent": "#ff5d5d",
+    "muted": "#8e8e98"
+  },
+  "typography": {
+    "font": "\"Segoe UI\", sans-serif",
+    "headline_weight": 900
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "kicker": "FIRST 3 SECONDS",
+      "headline": [
+        "STOP SCROLLING",
+        "IN 3 SECONDS"
+      ],
+      "sub": "The hook is a promise. Keep it fast.",
+      "metric": "3s",
+      "metric_label": "HOOK"
+    },
+    {
+      "id": "body",
+      "start": 3.4,
+      "end": 7.0,
+      "kicker": "THE TURN",
+      "headline": [
+        "NOW THE",
+        "STORY PAYS OFF"
+      ],
+      "sub": "Middle clips prove the opening was honest.",
+      "metric": "MID",
+      "metric_label": "PAYOFF"
+    },
+    {
+      "id": "close",
+      "start": 7.0,
+      "end": 10.0,
+      "kicker": "THE LOOP",
+      "headline": [
+        "ENDS WHERE",
+        "IT BEGAN"
+      ],
+      "sub": "Seamless loops rewatch themselves.",
+      "metric": "↺",
+      "metric_label": "LOOP"
+    }
+  ],
+  "sfx_cue_s": 2.0
+}
