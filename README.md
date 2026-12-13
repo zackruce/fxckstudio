@@ -42,6 +42,12 @@ See the high-retention, word-synced, kinetic storytelling style FxckStudio is bu
 | [![RickClips Style Example 1](https://img.youtube.com/vi/gqpxnxGbss8/hqdefault.jpg)](https://www.youtube.com/shorts/gqpxnxGbss8) | [![RickClips Style Example 2](https://img.youtube.com/vi/bYMJCJzh-TA/hqdefault.jpg)](https://www.youtube.com/shorts/bYMJCJzh-TA) |
 | **[▶ Watch Short #1 on YouTube](https://www.youtube.com/shorts/gqpxnxGbss8)** | **[▶ Watch Short #2 on YouTube](https://www.youtube.com/shorts/bYMJCJzh-TA)** |
 
+<div align="center">
+
+<img src="docs/charts/phone.svg" alt="9:16 vertical short with word-synced kinetic captions — 32 MCP tools, 8 AI providers, 48 style packs" width="100%" />
+
+</div>
+
 ---
 
 ## ⚡ Why FxckStudio vs. Heavy Video-Agent Stacks
@@ -58,6 +64,12 @@ Heavy Electron/Node/Python video-agent frameworks often ship 400+ MB runtimes, w
 | **Style Library** | **48 clean-room packs** (30 Faceless, 12 Carousel, 6 AI Editor) + **Video Style Cloner** | Handful of rigid templates |
 | **Voice & Audio Mastering** | Local **Qwen3-TTS CUDA daemon** + `faster-whisper` word sync (or transparent **Windows SAPI**) + **−15 LUFS** two-pass mix | Cloud TTS fees + unnormalized audio |
 | **Process & VRAM Hygiene** | **Windows Job Object** + parent-PID watchdog + flat VRAM (`verify_leaks.py` 28/28) | Orphaned Chrome/Python processes & VRAM creep |
+
+<div align="center">
+
+<img src="docs/charts/binary-size.svg" alt="Core binary footprint: FxckStudio about 3.9 MB versus 350 to 600 plus MB heavy stacks" width="100%" />
+
+</div>
 
 ---
 
@@ -106,6 +118,12 @@ flowchart TB
 ## Key Features
 
 ### Style Packs & Creative Engine
+
+<div align="center">
+
+<img src="docs/charts/style-packs.svg" alt="48 clean-room style packs: 30 Faceless Short, 12 Carousel, 6 AI Editor" width="100%" />
+
+</div>
 - **48 Clean-Room Style Packs (`styles/`):**
   - **30 Faceless Short Packs:** 4 hand-crafted flagships (`kinetic-short`, `story-card`, `diorama-3d`, `docu-broll`) + 26 deterministic engine-driven styles (`styles/_engine/runtime.js` + `style.json`).
   - **12 Carousel Decks:** 1080×1350 multi-slide decks with PNG export (`POST /api/carousel/export`).
