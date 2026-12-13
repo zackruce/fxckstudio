@@ -4,6 +4,7 @@
 
 <br />
 
+[![Release v2.0.0](https://img.shields.io/badge/Release-v2.0.0-22c55e?logo=github&logoColor=white)](https://github.com/zackruce/fxckstudio/releases/tag/v2.0.0)
 [![Rust](https://img.shields.io/badge/Rust-2021%20Edition-orange?logo=rust&logoColor=white)](Cargo.toml)
 [![Binary Size](https://img.shields.io/badge/Core%20Binary-~3.9%20MB-18181b?logo=rust&logoColor=orange)](Cargo.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -14,7 +15,7 @@
 
 **Built to mimic the viral, high-retention RickClips short-form style — as a lighter, faster, better-built Rust alternative to heavier AI video-agent stacks.**
 
-[Example Clips](#-example-clips-rickclips-style) • [Why FxckStudio](#-why-fxckstudio-vs-heavy-video-agent-stacks) • [Architecture](#architecture) • [Human Setup](#human-setup-guide) • [AI Agent Setup](#ai-agent-setup--connection-guide) • [FAQ](#faq) • [AGENTS.md](AGENTS.md) • [llms.txt](llms.txt)
+[Download (v2.0.0)](#download--releases) • [Example Clips](#-example-clips-rickclips-style) • [Why FxckStudio](#-why-fxckstudio-vs-heavy-video-agent-stacks) • [Architecture](#architecture) • [Human Setup](#human-setup-guide) • [AI Agent Setup](#ai-agent-setup--connection-guide) • [FAQ](#faq) • [AGENTS.md](AGENTS.md) • [llms.txt](llms.txt)
 
 </div>
 
@@ -155,6 +156,16 @@ Inspect live provider readiness at any time via `GET /api/providers`, MCP `studi
 | **OpenAI-Compatible** | `openai-compatible` | `api` | `OPENAI_API_KEY` (+ custom `base_url`) | — |
 | **Google Gemini** | `gemini` | `api` | `GEMINI_API_KEY`, `GOOGLE_API_KEY` | — |
 | **Local Ollama** | `ollama` | `api` (local HTTP) | None (`http://127.0.0.1:11434`) | — |
+
+---
+
+## Download & Releases
+
+Grab the prebuilt Windows x64 binary directly from **[GitHub Releases (v2.0.0)](https://github.com/zackruce/fxckstudio/releases/tag/v2.0.0)**:
+
+- **[`fxckstudio-v2.0.0-windows-x64.zip`](https://github.com/zackruce/fxckstudio/releases/download/v2.0.0/fxckstudio-v2.0.0-windows-x64.zip)** — Prebuilt `fxckstudio.exe` (~3.9 MB single native Rust binary), `README.md`, `LICENSE`, and `.env.example`.
+
+> **Prefer automated setup?** Give `https://github.com/zackruce/fxckstudio` to your local AI coding agent and ask it to clone and set it up on your PC (it will follow [`AGENTS.md`](AGENTS.md)).
 
 ---
 
