@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-label="FxckStudio CLI and MCP Quickstart Terminal">
+  <defs>
+    <linearGradient id="termBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060911"/>
+      <stop offset="100%" stop-color="#0c1220"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .cursor { animation: blink 1s step-end infinite; }
+    .p { animation: pulse 1.8s ease-in-out infinite; }
+  </style>
+
+  <rect width="1200" height="310" rx="16" fill="url(#termBg)"/>
+  <rect x="0" y="0" width="1200" height="40" rx="16" fill="#0f172a"/>
+  <rect x="0" y="24" width="1200" height="16" fill="#0f172a"/>
+  <circle cx="24" cy="20" r="6" fill="#ef4444"/>
+  <circle cx="44" cy="20" r="6" fill="#f59e0b"/>
+  <circle cx="64" cy="20" r="6" fill="#22c55e"/>
+  <text x="600" y="24" text-anchor="middle" class="mono" font-size="12.5" fill="#94a3b8">fxckstudio.exe — Local Rust Shorts Studio · MCP + OpenAI /v1</text>
+
+  <g transform="translate(1038, 9)">
+    <rect width="142" height="22" rx="11" fill="#052e16" stroke="#22c55e" stroke-opacity="0.6"/>
+    <circle cx="14" cy="11" r="3.5" fill="#4ade80" class="p"/>
+    <text x="78" y="14.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#86efac">32 MCP TOOLS</text>
+  </g>
+
+  <g class="mono" font-size="13.5">
+    <text x="28" y="76" fill="#f97316">PS&gt;</text>
+    <text x="64" y="76" fill="#f8fafc">.\fxckstudio.exe preview --project demo-short --port 4173</text>
+    <text x="64" y="100" fill="#4ade80">✓ Studio UI + HTTP/WS + POST /mcp + /v1 API live at http://127.0.0.1:4173/</text>
+
+    <text x="28" y="134" fill="#f97316">PS&gt;</text>
+    <text x="64" y="134" fill="#f8fafc">.\fxckstudio.exe config --client claude --port 4173</text>
+    <text x="64" y="158" fill="#38bdf8">✓ Printed ready-to-paste MCP config (claude | codex | opencode | antigravity | cursor | openai)</text>
+
+    <text x="28" y="192" fill="#f97316">PS&gt;</text>
+    <text x="64" y="192" fill="#f8fafc">.\fxckstudio.exe render --project demo-short --workers 3</text>
+    <text x="64" y="216" fill="#a855f7">⚡ Warm CDP pool (3 workers) → piped h264_nvenc · 0 temp PNGs · -15.0 LUFS EBU R128</text>
+    <text x="64" y="240" fill="#4ade80">✓ QA PASS: 1080×1920 @ 30fps · 0 black/freeze spans · dist/demo-short.mp4</text>
+
+    <text x="28" y="276" fill="#f97316">PS&gt;</text>
+    <text x="64" y="276" fill="#94a3b8">fxckstudio ready — awaiting MCP tool call or /v1/chat/completions</text>
+    <rect x="614" y="262" width="9" height="17" fill="#22d3ee" class="cursor"/>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="308" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5"/>
+</svg>

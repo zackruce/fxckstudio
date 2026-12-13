@@ -1,14 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="522" viewBox="0 0 1200 522" role="img" aria-label="9:16 vertical short with word-synced kinetic captions"><rect width="1200" height="522" rx="16" fill="#0d1117"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset=".55" stop-color="#9d174d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
-<g font-family="Segoe UI, Helvetica, Arial, sans-serif"><rect x="470" y="30" width="260" height="462" rx="34" fill="#161b22" stroke="#30363d" stroke-width="3"/>
-<rect x="486" y="46" width="228" height="430" rx="24" fill="url(#g)"/>
-<circle cx="600" cy="180" r="58" fill="#ffffff" fill-opacity=".18"/><path d="M582 148 L640 180 L582 212 Z" fill="#fff"/>
-<text x="600" y="300" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">WORD-SYNCED</text>
-<text x="600" y="340" text-anchor="middle" font-size="30" font-weight="800" fill="#fde68a">KINETIC</text>
-<text x="600" y="380" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">CAPTIONS</text>
-<rect x="540" y="404" width="120" height="8" rx="4" fill="#fff" fill-opacity=".35"/><rect x="540" y="404" width="74" height="8" rx="4" fill="#fff"/>
-<text x="120" y="150" font-size="30" font-weight="700" fill="#fff">9:16 Shorts &amp;</text><text x="120" y="190" font-size="30" font-weight="700" fill="#fff">Carousels</text>
-<text x="120" y="236" font-size="19" fill="#9fb3c8">RickClips-style, high-retention,</text><text x="120" y="264" font-size="19" fill="#9fb3c8">rendered locally in Rust.</text>
-<text x="800" y="150" font-size="24" font-weight="700" fill="#10b981">32 MCP tools</text>
-<text x="800" y="196" font-size="24" font-weight="700" fill="#ec4899">8 AI providers</text>
-<text x="800" y="242" font-size="24" font-weight="700" fill="#f59e0b">48 style packs</text>
-<text x="800" y="288" font-size="24" font-weight="700" fill="#6366f1">−15 LUFS mix</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="9:16 vertical short with word-synced kinetic captions - 32 MCP tools, 8 AI providers, 48 style packs">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070a12"/>
+      <stop offset="100%" stop-color="#130e24"/>
+    </linearGradient>
+    <linearGradient id="scan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f97316" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="pclip">
+      <rect x="52" y="26" width="164" height="268" rx="20"/>
+    </clipPath>
+  </defs>
+  <style>
+    .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+    .mono { font-family: 'Cascadia Code', Consolas, monospace; }
+    @keyframes hl1 { 0%, 33% { fill: #fbbf24; } 34%, 100% { fill: #ffffff; } }
+    @keyframes hl2 { 0%, 33% { fill: #ffffff; } 34%, 66% { fill: #22d3ee; } 67%, 100% { fill: #ffffff; } }
+    @keyframes hl3 { 0%, 66% { fill: #ffffff; } 67%, 100% { fill: #f472b6; } }
+    .w1 { animation: hl1 2.7s infinite; }
+    .w2 { animation: hl2 2.7s infinite; }
+    .w3 { animation: hl3 2.7s infinite; }
+  </style>
+
+  <rect width="1200" height="320" rx="16" fill="url(#bg)"/>
+
+  <rect x="44" y="18" width="180" height="284" rx="26" fill="#0b1020" stroke="#334155" stroke-width="2"/>
+  <g clip-path="url(#pclip)">
+    <rect x="52" y="26" width="164" height="268" rx="20" fill="#0f172a"/>
+    <rect x="52" y="26" width="164" height="40" fill="url(#scan)">
+      <animate attributeName="y" values="20;260;20" dur="3.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="108" y="34" width="52" height="6" rx="3" fill="#1e293b"/>
+    <text x="134" y="114" text-anchor="middle" class="sans w1" font-size="18" font-weight="900">WORD-SYNCED</text>
+    <text x="134" y="146" text-anchor="middle" class="sans w2" font-size="22" font-weight="900">KINETIC</text>
+    <text x="134" y="178" text-anchor="middle" class="sans w3" font-size="18" font-weight="900">CAPTIONS</text>
+    <rect x="74" y="206" width="120" height="6" rx="3" fill="#1e293b"/>
+    <rect x="74" y="206" width="40" height="6" rx="3" fill="#22d3ee">
+      <animate attributeName="width" values="14;120;14" dur="2.7s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="74" y="246" width="120" height="24" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-opacity="0.6"/>
+    <text x="134" y="262" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#c7d2fe">1080×1920 · 30FPS</text>
+  </g>
+
+  <text x="274" y="68" class="sans" font-size="30" font-weight="900" fill="#f8fafc">9:16 Shorts &amp; 4:5 Carousels</text>
+  <text x="274" y="98" class="sans" font-size="15" fill="#94a3b8">RickClips-style, high-retention kinetic storytelling — rendered deterministically in local Rust.</text>
+
+  <g transform="translate(274, 128)">
+    <rect x="0" y="0" width="208" height="146" rx="14" fill="#0f172a" stroke="#6366f1" stroke-opacity="0.55"/>
+    <text x="20" y="48" class="mono" font-size="34" font-weight="800" fill="#a5b4fc">32</text>
+    <text x="20" y="80" class="sans" font-size="15" font-weight="700" fill="#f8fafc">MCP Tools</text>
+    <text x="20" y="104" class="sans" font-size="12" fill="#94a3b8">4 single-call autonomous</text>
+    <text x="20" y="122" class="sans" font-size="12" fill="#94a3b8">+ 28 granular studio ops</text>
+
+    <rect x="226" y="0" width="208" height="146" rx="14" fill="#0f172a" stroke="#ec4899" stroke-opacity="0.55"/>
+    <text x="246" y="48" class="mono" font-size="34" font-weight="800" fill="#f9a8d4">8</text>
+    <text x="246" y="80" class="sans" font-size="15" font-weight="700" fill="#f8fafc">AI Providers</text>
+    <text x="246" y="104" class="sans" font-size="12" fill="#94a3b8">Codex, Claude, Gemini,</text>
+    <text x="246" y="122" class="sans" font-size="12" fill="#94a3b8">Ollama, OpenCode + /v1</text>
+
+    <rect x="452" y="0" width="208" height="146" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.55"/>
+    <text x="472" y="48" class="mono" font-size="34" font-weight="800" fill="#fcd34d">48</text>
+    <text x="472" y="80" class="sans" font-size="15" font-weight="700" fill="#f8fafc">Style Packs</text>
+    <text x="472" y="104" class="sans" font-size="12" fill="#94a3b8">30 Faceless · 12 Carousel</text>
+    <text x="472" y="122" class="sans" font-size="12" fill="#94a3b8">6 AI Editor + Style Cloner</text>
+
+    <rect x="678" y="0" width="208" height="146" rx="14" fill="#0f172a" stroke="#22d3ee" stroke-opacity="0.55"/>
+    <text x="698" y="48" class="mono" font-size="34" font-weight="800" fill="#67e8f9">-15</text>
+    <text x="698" y="80" class="sans" font-size="15" font-weight="700" fill="#f8fafc">LUFS Mix</text>
+    <text x="698" y="104" class="sans" font-size="12" fill="#94a3b8">Two-pass EBU R128 +</text>
+    <text x="698" y="122" class="sans" font-size="12" fill="#94a3b8">Qwen3-TTS &amp; @sfx/* hits</text>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="318" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.5"/>
+</svg>

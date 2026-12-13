@@ -16,7 +16,7 @@
 
 **Built to mimic the viral, high-retention RickClips short-form style — as a lighter, faster, better-built Rust alternative to heavier AI video-agent stacks.**
 
-[Download (v2.0.0)](#download--releases) • [Example Clips](#-example-clips-rickclips-style) • [Why FxckStudio](#-why-fxckstudio-vs-heavy-video-agent-stacks) • [Architecture](#architecture) • [Human Setup](#human-setup-guide) • [AI Agent Setup](#ai-agent-setup--connection-guide) • [FAQ](#faq) • [AGENTS.md](AGENTS.md) • [llms.txt](llms.txt)
+[Download (v2.0.0)](#download--releases) • [Example Clips](#-example-clips-rickclips-style) • [Why FxckStudio](#-why-fxckstudio-vs-heavy-video-agent-stacks) • [Architecture](#architecture) • [Quickstart Terminal](#cli--mcp-quickstart) • [Human Setup](#human-setup-guide) • [AI Agent Setup](#ai-agent-setup--connection-guide) • [FAQ](#faq) • [AGENTS.md](AGENTS.md) • [llms.txt](llms.txt)
 
 </div>
 
@@ -56,6 +56,17 @@ See the high-retention, word-synced, kinetic storytelling style FxckStudio is bu
 
 Heavy Electron/Node/Python video-agent frameworks often ship 400+ MB runtimes, write thousands of temporary PNG frames to disk, leak orphaned headless browsers, and lock you into a single paid cloud API. FxckStudio is engineered from the ground up in Rust to be leaner, faster, and more reliable:
 
+<div align="center">
+
+<img src="docs/charts/binary-size.svg" alt="Core binary footprint: FxckStudio about 3.9 MB versus 350 to 600 plus MB heavy stacks" width="100%" />
+
+</div>
+
+<details open>
+<summary><strong>📊 Full Side-by-Side Comparison Table</strong></summary>
+
+<br />
+
 | Capability | **FxckStudio v2.0 (Rust)** | **Typical Heavy Video-Agent Stacks** |
 |---|---|---|
 | **Core Binary Footprint** | **~3.9 MB** single native Rust binary (`fxckstudio.exe`) | 350–600+ MB Electron / Node / Python runtime bundles |
@@ -67,15 +78,22 @@ Heavy Electron/Node/Python video-agent frameworks often ship 400+ MB runtimes, w
 | **Voice & Audio Mastering** | Local **Qwen3-TTS CUDA daemon** + `faster-whisper` word sync (or transparent **Windows SAPI**) + **−15 LUFS** two-pass mix | Cloud TTS fees + unnormalized audio |
 | **Process & VRAM Hygiene** | **Windows Job Object** + parent-PID watchdog + flat VRAM (`verify_leaks.py` 28/28) | Orphaned Chrome/Python processes & VRAM creep |
 
-<div align="center">
-
-<img src="docs/charts/binary-size.svg" alt="Core binary footprint: FxckStudio about 3.9 MB versus 350 to 600 plus MB heavy stacks" width="100%" />
-
-</div>
+</details>
 
 ---
 
 ## Architecture
+
+<div align="center">
+
+<img src="docs/architecture.svg" alt="FxckStudio Animated Architecture and Zero-Temp-File Render Pipeline" width="100%" />
+
+</div>
+
+<details>
+<summary><strong>🗺️ Expand Interactive Mermaid Architecture & Workspace Crates</strong></summary>
+
+<br />
 
 ```mermaid
 flowchart TB
@@ -115,6 +133,18 @@ flowchart TB
 | `crates/fp-qa` | Native FFprobe/FFmpeg quality gate checking resolution, frame rate, duration, black/freeze spans, integrated LUFS, and true peak |
 | `crates/fp-mcp` | `fxckstudio.exe` entrypoint: CLI (`serve`, `preview`, `render`, `qa`, `config`), native `tao` + `wry` WebView2 desktop window, 32-tool MCP dispatcher + Prompts & Resources |
 
+</details>
+
+---
+
+## CLI & MCP Quickstart
+
+<div align="center">
+
+<img src="docs/terminal.svg" alt="FxckStudio CLI and MCP Quickstart Terminal" width="100%" />
+
+</div>
+
 ---
 
 ## Key Features
@@ -126,6 +156,7 @@ flowchart TB
 <img src="docs/charts/style-packs.svg" alt="48 clean-room style packs: 30 Faceless Short, 12 Carousel, 6 AI Editor" width="100%" />
 
 </div>
+
 - **48 Clean-Room Style Packs (`styles/`):**
   - **30 Faceless Short Packs:** 4 hand-crafted flagships (`kinetic-short`, `story-card`, `diorama-3d`, `docu-broll`) + 26 deterministic engine-driven styles (`styles/_engine/runtime.js` + `style.json`).
   - **12 Carousel Decks:** 1080×1350 multi-slide decks with PNG export (`POST /api/carousel/export`).
@@ -172,6 +203,11 @@ Grab the prebuilt Windows x64 binary directly from **[GitHub Releases (v2.0.0)](
 
 ## Human Setup Guide
 
+<details open>
+<summary><strong>🛠️ Prerequisites, Clone, Build & Launch (Windows 10/11)</strong></summary>
+
+<br />
+
 ### 1. Prerequisites (Windows 10/11)
 
 1. **Rust Toolchain (stable):**
@@ -207,7 +243,28 @@ cargo test --quiet
 cargo build --release
 ```
 
-### 3. Optional: Local Neural Voice Setup (Qwen3-TTS `Aiden`)
+### 3. Launch FxckStudio
+
+```powershell
+# Launch native WebView2 desktop Studio + HTTP/WS/MCP server on port 4173
+.\target\release\fxckstudio.exe preview --project demo-short --port 4173
+
+# Open in your default browser instead of (or alongside) WebView2
+.\target\release\fxckstudio.exe preview --project demo-short --port 4173 --browser
+
+# Headless server mode (no desktop window — ideal for CI, remote hosts, or AI agents)
+$env:FXCK_HEADLESS = "1"
+.\target\release\fxckstudio.exe serve --project demo-short --port 4173 --headless
+```
+
+Studio Web UI: `http://127.0.0.1:4173/`
+
+</details>
+
+<details>
+<summary><strong>🎙️ Optional: Local Neural Voice Setup (Qwen3-TTS Aiden) & Portable Release Bundle</strong></summary>
+
+<br />
 
 Skip this step if you want zero-dependency Windows SAPI fallback (`voice_generate` with `backend: "auto"` works out of the box).
 
@@ -224,33 +281,19 @@ uv pip install --python ".venv-tts\Scripts\python.exe" --index-url https://downl
 uv pip install --python ".venv-tts\Scripts\python.exe" qwen-tts soundfile numpy faster-whisper
 ```
 
-### 4. Environment & Provider Configuration (Optional)
+### Environment & Provider Configuration (Optional)
 
 Copy `.env.example` to `.env` (gitignored) to supply optional cloud API keys via environment variables, or configure providers in the Studio UI (**Settings / Connect AI**), which stores masked keys locally in `.fxckstudio/api-config.json` (gitignored).
 
-### 5. Launch FxckStudio
-
-```powershell
-# Launch native WebView2 desktop Studio + HTTP/WS/MCP server on port 4173
-.\target\release\fxckstudio.exe preview --project demo-short --port 4173
-
-# Open in your default browser instead of (or alongside) WebView2
-.\target\release\fxckstudio.exe preview --project demo-short --port 4173 --browser
-
-# Headless server mode (no desktop window — ideal for CI, remote hosts, or AI agents)
-$env:FXCK_HEADLESS = "1"
-.\target\release\fxckstudio.exe serve --project demo-short --port 4173 --headless
-```
-
-Studio Web UI: `http://127.0.0.1:4173/`
-
-### 6. Build a Portable Release Bundle
+### Build a Portable Release Bundle
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\build_release.ps1
 ```
 
 Runs `cargo test` + `cargo build --release`, packages `dist\FxckStudio.zip` (binary + 48 style packs + 6 skills + starter SFX + Qwen script + docs), and executes a clean-room cold-boot smoke test.
+
+</details>
 
 ---
 
@@ -282,6 +325,11 @@ For workspace-local stdio MCP, copy `.mcp.json.example` to `.mcp.json` (gitignor
 - **HTTP MCP:** `POST http://127.0.0.1:4173/mcp` (JSON-RPC 2.0)
 - **Prompts & Resources:** `prompts/list|get` exposes 6 skill playbooks (`skills/*/SKILL.md`); `resources/list|read` exposes `fxckstudio://skills/*` and `fxckstudio://memory/rules.json`.
 
+<details>
+<summary><strong>🧰 Expand All 32 Built-In MCP Tools</strong></summary>
+
+<br />
+
 | Category | Tools |
 |---|---|
 | **Autonomous Single-Call (4)** | `studio_produce_short`, `studio_run_agent`, `studio_fix_annotations`, `studio_provider_status` |
@@ -291,6 +339,8 @@ For workspace-local stdio MCP, copy `.mcp.json.example` to `.mcp.json` (gitignor
 | **Visual Preview & Edits (5)** | `preview_seek`, `preview_contact_sheet`, `preview_inspect_scene`, `preview_get_annotations`, `preview_apply_edit` |
 | **Voice, Audio & Assets (4)** | `voice_generate`, `audio_mix`, `asset_list`, `asset_import` |
 | **Render & QA (2)** | `studio_render`, `studio_qa_audit` |
+
+</details>
 
 ### 3. Connecting via OpenAI-Compatible `/v1` API
 
@@ -309,7 +359,14 @@ curl -X POST http://127.0.0.1:4173/v1/chat/completions `
 
 ---
 
-## CLI Reference
+## CLI Reference & Verification Gates
+
+<details>
+<summary><strong>⌨️ CLI Reference & Headless Verification Suites (70 Rust Tests + 259 E2E Checks)</strong></summary>
+
+<br />
+
+### CLI Commands
 
 | Command | Description |
 |---|---|
@@ -319,9 +376,7 @@ curl -X POST http://127.0.0.1:4173/v1/chat/completions `
 | `fxckstudio.exe qa <path/to/video.mp4>` | Run native FFprobe/FFmpeg QA audit (dims, fps, black/freeze, LUFS) |
 | `fxckstudio.exe config --client <client> --port 4173` | Print ready-to-use MCP or OpenAI client config |
 
----
-
-## Development & Verification Gates
+### Development & Verification Gates
 
 Always set `FXCK_HEADLESS=1` when running automated tests so the desktop window does not pop up:
 
@@ -338,29 +393,46 @@ python -X utf8 scripts\verify_mcp.py    # 167/167 MCP, provider, /v1, render & Q
 python -X utf8 scripts\verify_leaks.py  # 28/28 process, VRAM & temp-dir zero-leakage checks
 ```
 
+</details>
+
 ---
 
 ## FAQ
 
-**Does FxckStudio require paid API keys or subscriptions?**
+<details>
+<summary><strong>Does FxckStudio require paid API keys or subscriptions?</strong></summary>
+
 No. You can run 100% locally with zero API keys by connecting via MCP from Claude Code, Codex, OpenCode, Antigravity, Cursor, or Muse, or by using local Ollama. Cloud API keys are strictly optional.
+</details>
 
-**Do I need an NVIDIA GPU to render Shorts?**
+<details>
+<summary><strong>Do I need an NVIDIA GPU to render Shorts?</strong></summary>
+
 No. FxckStudio uses `h264_nvenc` automatically when available and falls back cleanly to CPU `libx264`. Likewise, local Qwen3-TTS CUDA voice synthesis is optional — `voice_generate(backend="auto")` falls back to Windows SAPI out of the box.
+</details>
 
-**How does FxckStudio achieve the RickClips-style pacing and retention?**
+<details>
+<summary><strong>How does FxckStudio achieve the RickClips-style pacing and retention?</strong></summary>
+
 Every style pack is driven by deterministic frame seeking (`window.__fpSeek`), word-level audio timestamps (`data/words.json`), timed `@sfx/*` hits (`whoosh`, `impact`, `pop`, `riser`, `ding`, `tick`), camera push-ins, and automated 3×3 contact-sheet + Circle-to-Edit visual QA before final render.
+</details>
 
-**Can I clone the visual pacing of my own reference Shorts?**
+<details>
+<summary><strong>Can I clone the visual pacing of my own reference Shorts?</strong></summary>
+
 Yes. Use `POST /api/styles/clone` or the MCP tool `style_clone_from_video` with 1–5 reference MP4s to analyze shot pacing and color palettes and scaffold a custom reusable style pack.
+</details>
 
 ---
 
-## Repository Layout
+<details>
+<summary><strong>📁 Repository Layout</strong></summary>
+
+<br />
 
 ```text
 ├── crates/               # Rust workspace: fp-core, fp-render, fp-studio, fp-qa, fp-mcp
-├── docs/                 # Project graphics (banner.svg)
+├── docs/                 # Animated SVG banner, architecture, terminal & charts
 ├── styles/               # 48 style packs (30 faceless / 12 carousel / 6 ai-editor) + _engine/runtime.js
 ├── skills/               # 6 MCP skill playbooks (SKILL.md)
 ├── assets/sfx/           # 6 built-in starter SFX WAVs (@sfx/whoosh.wav, impact, pop, riser, ding, tick)
@@ -375,6 +447,8 @@ Yes. Use `POST /api/styles/clone` or the MCP tool `style_clone_from_video` with 
 ├── .mcp.json.example     # Portable stdio MCP configuration template
 └── LICENSE               # MIT License
 ```
+
+</details>
 
 ## License
 
