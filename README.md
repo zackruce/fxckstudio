@@ -4,9 +4,10 @@
 
 <br />
 
-[![Release v2.0.0](https://img.shields.io/badge/Release-v2.0.0-22c55e?logo=github&logoColor=white)](https://github.com/zackruce/fxckstudio/releases/tag/v2.0.0)
+[![Release v2.0.0](https://img.shields.io/badge/Release-v2.0.0-22c55e?logo=github&logoColor=white)](https://github.com/zackruce/fxckstudio/releases/latest)
 [![Rust](https://img.shields.io/badge/Rust-2021%20Edition-orange?logo=rust&logoColor=white)](Cargo.toml)
 [![Binary Size](https://img.shields.io/badge/Core%20Binary-~3.9%20MB-18181b?logo=rust&logoColor=orange)](Cargo.toml)
+[![AI Ready](https://img.shields.io/badge/AI%20Ready-AGENTS.md%20%7C%20llms.txt-a855f7)](AGENTS.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![MCP Tools](https://img.shields.io/badge/MCP-32%20Tools%20%2B%20Prompts%2FResources-6366f1)](#connecting-via-mcp-32-tools)
 [![OpenAI API](https://img.shields.io/badge/OpenAI%20API-%2Fv1%20Chat%20%2B%20SSE%20%2B%20Tools-10b981)](#connecting-via-openai-compatible-v1-api)
@@ -161,7 +162,7 @@ Inspect live provider readiness at any time via `GET /api/providers`, MCP `studi
 
 ## Download & Releases
 
-Grab the prebuilt Windows x64 binary directly from **[GitHub Releases (v2.0.0)](https://github.com/zackruce/fxckstudio/releases/tag/v2.0.0)**:
+Grab the prebuilt Windows x64 binary directly from **[GitHub Releases (v2.0.0)](https://github.com/zackruce/fxckstudio/releases/latest)**:
 
 - **[`fxckstudio-v2.0.0-windows-x64.zip`](https://github.com/zackruce/fxckstudio/releases/download/v2.0.0/fxckstudio-v2.0.0-windows-x64.zip)** — Prebuilt `fxckstudio.exe` (~3.9 MB single native Rust binary), `README.md`, `LICENSE`, and `.env.example`.
 
