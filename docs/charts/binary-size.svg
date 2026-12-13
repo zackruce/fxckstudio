@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img" aria-label="FxckStudio core binary about 3.9 MB versus 350 to 600 plus MB heavy stacks"><rect width="1200" height="450" rx="16" fill="#0d1117"/><g font-family="Segoe UI, Helvetica, Arial, sans-serif"><text x="48" y="52" font-size="28" font-weight="700" fill="#fff">Core binary footprint</text>
+<text x="48" y="82" font-size="17" fill="#9fb3c8">Single native Rust binary vs heavy Electron / Node / Python stacks</text>
+<text x="48" y="140" font-size="19" fill="#fff">FxckStudio v2.0</text><rect x="48" y="152" width="14" height="34" rx="6" fill="#10b981"/><text x="76" y="176" font-size="20" font-weight="700" fill="#10b981">~3.9 MB</text>
+<text x="48" y="232" font-size="19" fill="#fff">Typical heavy video-agent stack (low end)</text><rect x="48" y="244" width="640" height="34" rx="6" fill="#8957e5"/><text x="700" y="268" font-size="20" font-weight="700" fill="#c9d1d9">350 MB</text>
+<text x="48" y="324" font-size="19" fill="#fff">Typical heavy video-agent stack (high end)</text><rect x="48" y="336" width="1000" height="34" rx="6" fill="#db61a2"/><text x="1060" y="360" font-size="20" font-weight="700" fill="#c9d1d9">600+ MB</text>
+<text x="48" y="416" font-size="17" fill="#9fb3c8">~90–150× smaller core. Zero temp frame files. Zero API keys required.</text></g></svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-label="48 style packs: 30 Faceless Short, 12 Carousel, 6 AI Editor"><rect width="1200" height="460" rx="16" fill="#0d1117"/><path d="M 260.0 80.0 A 150 150 0 1 1 158.3 340.2" fill="none" stroke="#6366f1" stroke-width="64"/><path d="M 153.9 336.1 A 150 150 0 0 1 149.8 128.3" fill="none" stroke="#ec4899" stroke-width="64"/><path d="M 153.9 123.9 A 150 150 0 0 1 254.0 80.1" fill="none" stroke="#f59e0b" stroke-width="64"/><g font-family="Segoe UI, Helvetica, Arial, sans-serif"><text x="260" y="222" text-anchor="middle" font-size="52" font-weight="700" fill="#fff">48</text>
+<text x="260" y="256" text-anchor="middle" font-size="19" fill="#9fb3c8">style packs</text>
+<text x="520" y="110" font-size="30" font-weight="700" fill="#fff">48 clean-room style packs</text>
+<circle cx="540" cy="168" r="11" fill="#6366f1"/><text x="566" y="176" font-size="22" fill="#fff">30 Faceless Short packs</text>
+<circle cx="540" cy="224" r="11" fill="#ec4899"/><text x="566" y="232" font-size="22" fill="#fff">12 Carousel packs</text>
+<circle cx="540" cy="280" r="11" fill="#f59e0b"/><text x="566" y="288" font-size="22" fill="#fff">6 AI Editor packs</text>
+<text x="520" y="348" font-size="18" fill="#9fb3c8">Plus a Video Style Cloner — deterministic, engine-driven styles.</text></g></svg>
