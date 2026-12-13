@@ -1,0 +1,34 @@
+# FxckStudio v2.0
+
+> FxckStudio is a local, zero-API-key Rust video studio engineered to produce RickClips-style high-retention YouTube Shorts (9:16, 1080x1920 @ 30 fps) and 4:5 carousel decks (1080x1350). It is a lighter, faster, single-binary Rust alternative to heavier Electron/Node/Python AI video-agent stacks.
+
+## Core Facts
+- **Repository:** https://github.com/zackruce/fxckstudio
+- **Language & Binary:** Single native Rust binary (`fxckstudio.exe`, ~3.8 MB release core) with zero Node.js/Electron runtime bloat.
+- **Rendering Engine:** Warm headless Chromium/Brave/Edge CDP pool (`workers: 3`) piped directly into FFmpeg (`h264_nvenc` hardware encoding with automatic `libx264` fallback) — zero temporary frame files written to disk.
+- **Voice & Audio:** Local Qwen3-TTS (`Aiden`, 1.7B CustomVoice on CUDA, warm VRAM daemon) + `faster-whisper` word-level alignment (`data/words.json`), with transparent Windows SAPI fallback when `.venv-tts` is absent. Two-pass EBU R128 audio mastering to `-15 LUFS` with music ducking and built-in `@sfx/*` hits.
+- **Style Library:** 48 clean-room style packs (30 Faceless Shorts including `kinetic-short`, `story-card`, `diorama-3d`, `docu-broll`; 12 Carousel 4:5 decks; 6 AI Editor overlays) plus a Style Cloner (`style_clone_from_video`) that extracts pacing and palettes from reference MP4s.
+- **AI Integration:**
+  - **32 MCP Tools** over stdio and HTTP (`POST /mcp`) + 6 MCP Prompts (`skills/*/SKILL.md`) + Memory Resources (`fxckstudio://memory/rules.json`).
+  - **4 Single-Call Autonomous Tools:** `studio_produce_short`, `studio_run_agent`, `studio_fix_annotations`, `studio_provider_status`.
+  - **OpenAI-Compatible `/v1` API:** `GET /v1/models` and `POST /v1/chat/completions` (JSON + SSE `stream: true`, `tools`/`tool_calls`, `model: "fxckstudio-agent"` or direct provider pass-through).
+  - **8-Provider Engine:** `codex`, `claude`, `opencode`, `antigravity`, `openai`, `openai-compatible`, `gemini`, `ollama` (`auto` / `api` / `cli` transports).
+- **Zero-Leakage Process Hardening:** Windows Job Object (`JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`), explicit CDP/daemon teardown with `Drop` backstops, Qwen parent-PID watchdog, and flat VRAM per synthesis call.
+
+## Example Clips (RickClips Style)
+- Example Short 1: https://www.youtube.com/shorts/gqpxnxGbss8
+- Example Short 2: https://www.youtube.com/shorts/bYMJCJzh-TA
+
+## Documentation Index
+- [README.md](https://github.com/zackruce/fxckstudio/blob/main/README.md): Overview, RickClips-style positioning, comparison vs heavy video-agent stacks, Mermaid architecture diagram, human setup, AI agent setup, CLI reference, and FAQ.
+- [AGENTS.md](https://github.com/zackruce/fxckstudio/blob/main/AGENTS.md): Complete AI agent operating manual covering workspace map, headless launch (`FXCK_HEADLESS=1`), all 8 `config --client` targets, 8-provider matrix, autonomous vs granular MCP workflows, and verification gates.
+- [MCP-DEMO-GUIDE.md](https://github.com/zackruce/fxckstudio/blob/main/MCP-DEMO-GUIDE.md): 2-minute live MCP walkthrough and Circle-to-Edit demo.
+- [MUSE_HANDOFF.md](https://github.com/zackruce/fxckstudio/blob/main/MUSE_HANDOFF.md): MCP tool JSON cheat sheet and 8-step production SOP.
+- [SCOPE.md](https://github.com/zackruce/fxckstudio/blob/main/SCOPE.md): Clean-room architectural specification.
+- [.env.example](https://github.com/zackruce/fxckstudio/blob/main/.env.example): Optional provider API key and runtime environment variables.
+- [.mcp.json.example](https://github.com/zackruce/fxckstudio/blob/main/.mcp.json.example): Portable stdio MCP configuration template.
+
+## Quick Commands
+- Build & test: `cargo test --quiet && cargo build --release`
+- Headless server (MCP + OpenAI `/v1` + Studio): `FXCK_HEADLESS=1 ./target/release/fxckstudio.exe serve --project demo-short --port 4173 --headless`
+- Generate client config: `./target/release/fxckstudio.exe config --client <claude|codex|opencode|antigravity|cursor|muse|openai|http> --port 4173`

@@ -1,27 +1,63 @@
 <div align="center">
 
-# FxckStudio v2.0
+<img src="docs/banner.svg" alt="FxckStudio v2.0 — RickClips-Style Local Rust Video Engine" width="100%" />
 
-**Local, zero-API-key Rust video studio for YouTube Shorts (9:16) & Carousels (4:5) — driven by MCP, OpenAI `/v1`, or live human direction.**
+<br />
 
 [![Rust](https://img.shields.io/badge/Rust-2021%20Edition-orange?logo=rust&logoColor=white)](Cargo.toml)
+[![Binary Size](https://img.shields.io/badge/Core%20Binary-~3.9%20MB-18181b?logo=rust&logoColor=orange)](Cargo.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![MCP Tools](https://img.shields.io/badge/MCP-32%20Tools%20%2B%20Prompts%2FResources-6366f1)](#connecting-via-mcp-32-tools)
 [![OpenAI API](https://img.shields.io/badge/OpenAI%20API-%2Fv1%20Chat%20%2B%20SSE%20%2B%20Tools-10b981)](#connecting-via-openai-compatible-v1-api)
 [![Style Packs](https://img.shields.io/badge/Style%20Packs-48%20Clean--Room-f59e0b)](#style-packs--creative-engine)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20(WebView2%20%2B%20NVENC)-0ea5e9)](#human-setup-guide)
+[![AI Providers](https://img.shields.io/badge/AI%20Providers-8%20Engines%20(API%20%2B%20CLI)-ec4899)](#supported-ai-providers-8-provider-engine)
 
-[Architecture](#architecture) • [Key Features](#key-features) • [Human Setup](#human-setup-guide) • [AI Agent Setup](#ai-agent-setup--connection-guide) • [CLI & Verification](#cli-reference) • [AGENTS.md](AGENTS.md)
+**Built to mimic the viral, high-retention RickClips short-form style — as a lighter, faster, better-built Rust alternative to heavier AI video-agent stacks.**
+
+[Example Clips](#-example-clips-rickclips-style) • [Why FxckStudio](#-why-fxckstudio-vs-heavy-video-agent-stacks) • [Architecture](#architecture) • [Human Setup](#human-setup-guide) • [AI Agent Setup](#ai-agent-setup--connection-guide) • [FAQ](#faq) • [AGENTS.md](AGENTS.md) • [llms.txt](llms.txt)
 
 </div>
 
 ---
 
-**FxckStudio v2.0** compiles to a single native Rust binary (`fxckstudio.exe`) that turns a single idea into a publishable **1080×1920 @ 30 fps YouTube Short** or **1080×1350 carousel deck** entirely on your local machine.
+**FxckStudio v2.0** is an open-source, local, zero-API-key **YouTube Shorts & Reels video engine** written in Rust. Engineered specifically to capture the punchy pacing, kinetic typography, word-synced captions, and visual storytelling of **RickClips-style viral shorts**, it compiles to a single **~3.9 MB native Rust binary (`fxckstudio.exe`)** — replacing bloated multi-hundred-megabyte Electron, Node.js, and Python video-agent stacks with a fast, deterministic, zero-leakage local studio.
 
-It combines an **MCP server (32 tools)**, an **OpenAI-compatible `/v1` API**, an **8-provider LLM/CLI orchestrator**, a **live Studio Web UI / native WebView2 desktop app**, and a **deterministic CDP → FFmpeg render & QA pipeline** — so AI operators (Claude, Codex, OpenCode, Antigravity, Cursor, Muse, or any OpenAI SDK) can handle scripting, neural voice, visuals, audio mastering, rendering, and QA while a human director scrubs, circles annotations, and tweaks layers live.
+From a single idea, FxckStudio produces broadcast-ready **9:16 YouTube Shorts (1080×1920 @ 30 fps)** and **4:5 social carousels (1080×1350)** by combining:
+- **32 MCP Tools** (stdio + HTTP `POST /mcp`), including 4 single-call autonomous orchestrators
+- **OpenAI-Compatible `/v1` API** (`GET /v1/models`, `POST /v1/chat/completions` with SSE streaming & tool calling)
+- **8-Provider LLM & CLI Engine** (`codex`, `claude`, `opencode`, `antigravity`, `openai`, `openai-compatible`, `gemini`, `ollama`)
+- **Live Studio Web UI & Native WebView2 Desktop App** (`tao` + `wry`) with Circle-to-Edit visual annotations
+- **Warm Headless Chromium CDP → Piped NVENC FFmpeg Pipeline** (zero temp frame files, local Qwen3-TTS / SAPI voice, −15 LUFS EBU R128 mastering, automated QA)
 
-> **AI Agents & Coding Assistants:** Read **[AGENTS.md](AGENTS.md)** for the complete machine-oriented connection, provider matrix, autonomous vs. granular tool workflows, and headless verification protocol.
+> **For AI Agents & Coding Assistants:** Read **[AGENTS.md](AGENTS.md)** (and **[llms.txt](llms.txt)**) for the complete machine-oriented connection, provider matrix, autonomous workflow, and headless verification guide.
+
+---
+
+## 🎬 Example Clips (RickClips Style)
+
+See the high-retention, word-synced, kinetic storytelling style FxckStudio is built to produce:
+
+| Example Short #1 | Example Short #2 |
+| :---: | :---: |
+| [![RickClips Style Example 1](https://img.youtube.com/vi/gqpxnxGbss8/hqdefault.jpg)](https://www.youtube.com/shorts/gqpxnxGbss8) | [![RickClips Style Example 2](https://img.youtube.com/vi/bYMJCJzh-TA/hqdefault.jpg)](https://www.youtube.com/shorts/bYMJCJzh-TA) |
+| **[▶ Watch Short #1 on YouTube](https://www.youtube.com/shorts/gqpxnxGbss8)** | **[▶ Watch Short #2 on YouTube](https://www.youtube.com/shorts/bYMJCJzh-TA)** |
+
+---
+
+## ⚡ Why FxckStudio vs. Heavy Video-Agent Stacks
+
+Heavy Electron/Node/Python video-agent frameworks often ship 400+ MB runtimes, write thousands of temporary PNG frames to disk, leak orphaned headless browsers, and lock you into a single paid cloud API. FxckStudio is engineered from the ground up in Rust to be leaner, faster, and more reliable:
+
+| Capability | **FxckStudio v2.0 (Rust)** | **Typical Heavy Video-Agent Stacks** |
+|---|---|---|
+| **Core Binary Footprint** | **~3.9 MB** single native Rust binary (`fxckstudio.exe`) | 350–600+ MB Electron / Node / Python runtime bundles |
+| **Frame Capture & Encoding** | **Warm CDP pool (`workers: 3`) → piped `h264_nvenc` / `libx264`** (zero temp frame files on disk) | Cold browser launch per render + thousands of temp PNGs on disk |
+| **API Key Requirement** | **Zero API keys required** (drive via local MCP, CLI logins, or Ollama) | Mandatory paid cloud API keys & SaaS subscriptions |
+| **AI Provider Support** | **8 providers** (`codex`, `claude`, `opencode`, `antigravity`, `openai`, `openai-compatible`, `gemini`, `ollama`) + **OpenAI `/v1` API** | 1–2 hardcoded cloud providers |
+| **MCP Automation** | **32 MCP tools** (4 single-call autonomous + 28 granular) + Prompts & Resources | Multi-turn tool ping-pong or no native MCP server |
+| **Style Library** | **48 clean-room packs** (30 Faceless, 12 Carousel, 6 AI Editor) + **Video Style Cloner** | Handful of rigid templates |
+| **Voice & Audio Mastering** | Local **Qwen3-TTS CUDA daemon** + `faster-whisper` word sync (or transparent **Windows SAPI**) + **−15 LUFS** two-pass mix | Cloud TTS fees + unnormalized audio |
+| **Process & VRAM Hygiene** | **Windows Job Object** + parent-PID watchdog + flat VRAM (`verify_leaks.py` 28/28) | Orphaned Chrome/Python processes & VRAM creep |
 
 ---
 
@@ -35,7 +71,7 @@ flowchart TB
         OpenAIClients["OpenAI SDK / Compatible Clients<br/>GET /v1/models • POST /v1/chat/completions"]
     end
 
-    subgraph Binary["fxckstudio.exe (Single Rust Binary)"]
+    subgraph Binary["fxckstudio.exe (~3.9 MB Single Rust Binary)"]
         Studio["fp-studio<br/>HTTP/WS Server • /api/* • /v1/* • Studio UI<br/>8-Provider Adapter • Autonomous Multi-Turn Agent"]
         MCP["fp-mcp<br/>CLI (serve / preview / render / qa / config)<br/>32 MCP Tools • 6 Prompts • Memory Resources"]
         Core["fp-core<br/>48 Style Packs • Path Safety • Circle Annotations<br/>Layer Edits • Persistent Memory • Windows Job Object"]
@@ -60,7 +96,7 @@ flowchart TB
 | Crate | Responsibilities |
 |---|---|
 | `crates/fp-core` | Project & 48-style filesystem engine, strict path confinement, Circle-to-Edit annotations, layer edits (`data/fp-edits.json`), persistent AI memory (`memory/rules.json`), Windows Job Object lifecycle |
-| `crates/fp-render` | Warm headless Chrome/Brave/Edge CDP pool (instant seeks, 3×3 contact sheets, parallel frame capture), zero-temp-file FFmpeg pipe (`h264_nvenc` / `libx264`), Qwen3-TTS warm VRAM daemon + Windows SAPI fallback, two-pass EBU R128 `-15 LUFS` audio mixer |
+| `crates/fp-render` | Warm headless Chrome/Brave/Edge CDP pool (instant seeks, 3×3 contact sheets, parallel frame capture), zero-temp-file FFmpeg pipe (`h264_nvenc` / `libx264`), Qwen3-TTS warm VRAM daemon + Windows SAPI fallback, two-pass EBU R128 −15 LUFS audio mixer |
 | `crates/fp-studio` | Live Studio HTTP/WS server (`/`, `/api/*`, `/v1/*`, `POST /mcp`), 8-provider LLM/CLI adapter (`providers.rs`), OpenAI-compatible `/v1` API (`openai_api.rs`), autonomous multi-turn agent (`agent.rs`), monochrome multi-page Studio UI (`studio_ui.html`) |
 | `crates/fp-qa` | Native FFprobe/FFmpeg quality gate checking resolution, frame rate, duration, black/freeze spans, integrated LUFS, and true peak |
 | `crates/fp-mcp` | `fxckstudio.exe` entrypoint: CLI (`serve`, `preview`, `render`, `qa`, `config`), native `tao` + `wry` WebView2 desktop window, 32-tool MCP dispatcher + Prompts & Resources |
@@ -131,7 +167,7 @@ Inspect live provider readiness at any time via `GET /api/providers`, MCP `studi
 ### 2. Clone, Build & Test
 
 ```powershell
-git clone <your-repo-url> fxckstudio
+git clone https://github.com/zackruce/fxckstudio.git
 cd fxckstudio
 
 # Run the full Rust unit test suite (70 tests, 0 warnings)
@@ -274,16 +310,34 @@ python -X utf8 scripts\verify_leaks.py  # 28/28 process, VRAM & temp-dir zero-le
 
 ---
 
+## FAQ
+
+**Does FxckStudio require paid API keys or subscriptions?**
+No. You can run 100% locally with zero API keys by connecting via MCP from Claude Code, Codex, OpenCode, Antigravity, Cursor, or Muse, or by using local Ollama. Cloud API keys are strictly optional.
+
+**Do I need an NVIDIA GPU to render Shorts?**
+No. FxckStudio uses `h264_nvenc` automatically when available and falls back cleanly to CPU `libx264`. Likewise, local Qwen3-TTS CUDA voice synthesis is optional — `voice_generate(backend="auto")` falls back to Windows SAPI out of the box.
+
+**How does FxckStudio achieve the RickClips-style pacing and retention?**
+Every style pack is driven by deterministic frame seeking (`window.__fpSeek`), word-level audio timestamps (`data/words.json`), timed `@sfx/*` hits (`whoosh`, `impact`, `pop`, `riser`, `ding`, `tick`), camera push-ins, and automated 3×3 contact-sheet + Circle-to-Edit visual QA before final render.
+
+**Can I clone the visual pacing of my own reference Shorts?**
+Yes. Use `POST /api/styles/clone` or the MCP tool `style_clone_from_video` with 1–5 reference MP4s to analyze shot pacing and color palettes and scaffold a custom reusable style pack.
+
+---
+
 ## Repository Layout
 
 ```text
 ├── crates/               # Rust workspace: fp-core, fp-render, fp-studio, fp-qa, fp-mcp
+├── docs/                 # Project graphics (banner.svg)
 ├── styles/               # 48 style packs (30 faceless / 12 carousel / 6 ai-editor) + _engine/runtime.js
 ├── skills/               # 6 MCP skill playbooks (SKILL.md)
 ├── assets/sfx/           # 6 built-in starter SFX WAVs (@sfx/whoosh.wav, impact, pop, riser, ding, tick)
 ├── tools/tts/            # qwen3_tts.py (local Qwen3-TTS warm CUDA daemon + faster-whisper aligner)
 ├── scripts/              # Verification suites (verify_ui.py, verify_mcp.py, verify_leaks.py) & build_release.ps1
 ├── AGENTS.md             # Complete AI agent setup, MCP/v1 API, provider & SOP guide
+├── llms.txt              # Machine-readable project summary for AI search engines
 ├── MCP-DEMO-GUIDE.md     # 2-minute live MCP demo walkthrough
 ├── MUSE_HANDOFF.md       # Detailed MCP JSON cheat sheet & 8-step production SOP
 ├── SCOPE.md              # Clean-room architectural specification
