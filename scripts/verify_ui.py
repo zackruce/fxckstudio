@@ -752,6 +752,11 @@ def main():
             ".then(d=>typeof d.cue_count==='number'&&typeof d.srt==='string'&&typeof d.vtt==='string'&&d.vtt.startsWith('WEBVTT'))")
         check("GET /api/captions?format=json returns cues, SRT, and WebVTT",
               cap_json is True, f"ok={cap_json}")
+        runs_ok = cdp.evaluate(
+            "!!document.getElementById('run-history-card') && fetch('/api/runs?limit=10').then(r=>r.json())"
+            ".then(d=>Array.isArray(d.runs)&&typeof d.summary==='object'&&typeof d.summary.total==='number')")
+        check("Run History card + GET /api/runs ledger endpoint work",
+              runs_ok is True, f"ok={runs_ok}")
         agent_needs_key = cdp.evaluate(
             "fetch('/api/agent/run',{method:'POST',headers:{'Content-Type':'application/json'},"
             "body:JSON.stringify({prompt:'verify ui probe'})}).then(r=>r.json())"

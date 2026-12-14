@@ -1897,6 +1897,17 @@
           <div class="qa-metric"><div class="k">Freeze Spans</div><div class="v" id="qa-m-freeze">—</div></div>
         </div>
         <div class="card" id="qa-issues-box" style="display:none;color:var(--danger)"></div>
+        <div class="card" id="run-history-card">
+          <div class="sec-row" style="margin-bottom:6px;">
+            <span class="sec-title">Run History</span>
+            <div style="display:flex;gap:6px;">
+              <button id="btn-runs-refresh" type="button" style="padding:3px 8px;font-size:11px;">Refresh</button>
+              <button id="btn-runs-clear" type="button" style="padding:3px 8px;font-size:11px;">Clear</button>
+            </div>
+          </div>
+          <div id="runs-summary" style="font-size:11px;color:var(--muted);margin-bottom:6px;">Loading production ledger…</div>
+          <div id="runs-list" style="display:flex;flex-direction:column;gap:4px;max-height:150px;overflow-y:auto;font-size:11px;"></div>
+        </div>
         <div class="card" id="api-settings-block">
           <div class="sec-title">Pro AI Providers &amp; Autonomous Agent</div>
           <div id="api-providers-pills" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
@@ -4422,6 +4433,39 @@ Object.assign(FX, {
   if (srtBtn) srtBtn.addEventListener('click', () => downloadCaptions('srt'));
   const vttBtn = FX.$('btn-captions-vtt');
   if (vttBtn) vttBtn.addEventListener('click', () => downloadCaptions('vtt'));
+
+  const loadRunHistory = async () => {
+    const sumEl = FX.$('runs-summary');
+    const listEl = FX.$('runs-list');
+    if (!sumEl || !listEl) return;
+    try {
+      const data = await FX.jget('/api/runs?limit=25');
+      const s = data.summary || {};
+      const runs = data.runs || [];
+      const avgTxt = typeof s.avg_render_ms === 'number' ? ' · avg render ' + (s.avg_render_ms / 1000).toFixed(1) + 's' : '';
+      const qaTxt = typeof s.qa_pass_rate === 'number' ? ' · QA ' + Math.round(s.qa_pass_rate) + '%' : '';
+      sumEl.textContent = (s.total || 0) + ' runs (' + (s.ok_count || 0) + ' ok)' + avgTxt + qaTxt;
+      listEl.innerHTML = runs.length
+        ? runs.map((r) => '<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 6px;border-radius:6px;background:rgba(255,255,255,0.03);">'
+            + '<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>' + FX.esc(r.kind || '') + '</strong> · ' + FX.esc(r.project || '') + ' — ' + FX.esc(r.summary || '') + '</span>'
+            + '<span style="color:' + (r.status === 'ok' ? 'var(--ok)' : 'var(--danger)') + ';flex-shrink:0;">' + FX.esc(r.status || '') + '</span>'
+            + '</div>').join('')
+        : '<div style="color:var(--muted);">No runs recorded yet.</div>';
+    } catch (e) {
+      sumEl.textContent = 'Run history unavailable.';
+    }
+  };
+  const runsRefBtn = FX.$('btn-runs-refresh');
+  if (runsRefBtn) runsRefBtn.addEventListener('click', loadRunHistory);
+  const runsClrBtn = FX.$('btn-runs-clear');
+  if (runsClrBtn) runsClrBtn.addEventListener('click', async () => {
+    try {
+      await fetch('/api/runs', { method: 'DELETE' });
+      await loadRunHistory();
+      if (typeof toast === 'function') toast('Run history cleared');
+    } catch (e) { /* ignore */ }
+  });
+  loadRunHistory();
 
   const carouselBtn = FX.$('btn-carousel-export');
   if (carouselBtn) carouselBtn.addEventListener('click', async () => {

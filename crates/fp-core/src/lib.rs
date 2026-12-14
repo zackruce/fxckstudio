@@ -26,6 +26,7 @@ pub enum CoreError {
 pub type CoreResult<T> = Result<T, CoreError>;
 
 pub mod job;
+pub mod ledger;
 
 /// Resolve an external CLI binary (`ffmpeg`, `ffprobe`) preferring a
 /// bundled copy under `<exe_dir>/bin/` or `<cwd>/bin/` before falling

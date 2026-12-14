@@ -1088,6 +1088,23 @@ async fn handle_http(req: Request<Incoming>, state: StudioState) -> Response<Ful
             "Exported {} caption cues to out/captions.srt and out/captions.vtt",
             cues.len()
         ));
+        let proj_name = dir
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("project")
+            .to_string();
+        let _ = fp_core::ledger::record_run(
+            &state.root.root_dir,
+            fp_core::ledger::RunRecord::new(
+                "captions",
+                proj_name,
+                "ok",
+                0,
+                format!("Exported {} cues (.srt + .vtt)", cues.len()),
+                Some(clean_path_string(&srt_path)),
+                json!({ "cue_count": cues.len(), "word_count": timings.len() }),
+            ),
+        );
         return json_resp(
             StatusCode::OK,
             &json!({
@@ -1098,6 +1115,43 @@ async fn handle_http(req: Request<Incoming>, state: StudioState) -> Response<Ful
                 "vtt_path": clean_path_string(&vtt_path),
             }),
         );
+    }
+
+    // ---- GET /api/runs & DELETE /api/runs: persistent production ledger ----
+    if method == http::Method::GET && decoded == "/api/runs" {
+        let query = req.uri().query().unwrap_or("");
+        let project = query_param(query, "project");
+        let kind = query_param(query, "kind");
+        let limit: usize = query_param(query, "limit")
+            .and_then(|v| v.parse::<usize>().ok())
+            .unwrap_or(50)
+            .clamp(1, 500);
+        let runs = fp_core::ledger::list_runs(
+            &state.root.root_dir,
+            project.as_deref(),
+            kind.as_deref(),
+            limit,
+        );
+        let summary = fp_core::ledger::summarize_runs(&runs);
+        return json_resp(
+            StatusCode::OK,
+            &json!({
+                "runs": runs,
+                "summary": summary,
+            }),
+        );
+    }
+    if method == http::Method::DELETE && decoded == "/api/runs" {
+        return match fp_core::ledger::clear_runs(&state.root.root_dir) {
+            Ok(cleared) => {
+                state.broadcast_activity(&format!("Cleared {cleared} entries from run history"));
+                json_resp(StatusCode::OK, &json!({ "ok": true, "cleared": cleared }))
+            }
+            Err(e) => json_resp(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                &json!({ "error": e.to_string() }),
+            ),
+        };
     }
 
     // ---- GET /api/assets: project assets + built-in SFX soundboard ----
@@ -1337,6 +1391,30 @@ async fn handle_http(req: Request<Incoming>, state: StudioState) -> Response<Ful
                     }
                 }
                 state.broadcast_reload("data/words.json");
+                let proj_name = dir
+                    .file_name()
+                    .and_then(|n| n.to_str())
+                    .unwrap_or("project")
+                    .to_string();
+                let _ = fp_core::ledger::record_run(
+                    &state.root.root_dir,
+                    fp_core::ledger::RunRecord::new(
+                        "voice",
+                        proj_name,
+                        "ok",
+                        report.elapsed_ms as u64,
+                        format!(
+                            "Voiceover {:.1}s ({} words, {})",
+                            report.duration_s, report.word_count, report.voice_used
+                        ),
+                        Some(report.output_path.clone()),
+                        json!({
+                            "backend": report.backend,
+                            "duration_s": report.duration_s,
+                            "word_count": report.word_count,
+                        }),
+                    ),
+                );
                 state.broadcast_activity(&format!(
                     "Voiceover ready ({:.1}s, {} words, {})",
                     report.duration_s, report.word_count, report.voice_used
@@ -2543,6 +2621,27 @@ async fn handle_http(req: Request<Incoming>, state: StudioState) -> Response<Ful
             .await
         {
             Ok(report) => {
+                let _ = fp_core::ledger::record_run(
+                    &state.root.root_dir,
+                    fp_core::ledger::RunRecord::new(
+                        "render",
+                        meta.name.clone(),
+                        "ok",
+                        report.elapsed_ms as u64,
+                        format!(
+                            "Rendered {}x{} @ {}fps ({} frames, {})",
+                            report.width, report.height, report.fps, report.frames, report.encoder
+                        ),
+                        Some(report.output_path.clone()),
+                        json!({
+                            "encoder": report.encoder,
+                            "width": report.width,
+                            "height": report.height,
+                            "fps": report.fps,
+                            "frames": report.frames,
+                        }),
+                    ),
+                );
                 state.broadcast_activity(&format!(
                     "Render complete: {} ({} ms)",
                     report.output_path, report.elapsed_ms
@@ -2599,6 +2698,33 @@ async fn handle_http(req: Request<Incoming>, state: StudioState) -> Response<Ful
                         let _ = std::fs::write(qa_dir.join("report.json"), raw);
                     }
                 }
+                let proj_name = dir
+                    .file_name()
+                    .and_then(|n| n.to_str())
+                    .unwrap_or("project")
+                    .to_string();
+                let _ = fp_core::ledger::record_run(
+                    &state.root.root_dir,
+                    fp_core::ledger::RunRecord::new(
+                        "qa",
+                        proj_name,
+                        if report.passed { "ok" } else { "error" },
+                        0,
+                        format!(
+                            "QA {} ({}x{}, {:.1} LUFS)",
+                            if report.passed { "passed" } else { "failed" },
+                            report.width,
+                            report.height,
+                            report.integrated_lufs.unwrap_or(0.0)
+                        ),
+                        Some(report.video_path.clone()),
+                        json!({
+                            "passed": report.passed,
+                            "integrated_lufs": report.integrated_lufs,
+                            "issues": report.issues.len(),
+                        }),
+                    ),
+                );
                 state.broadcast_qa_update(report.passed, report.integrated_lufs);
                 json_resp(StatusCode::OK, &json!(report))
             }
