@@ -1,4 +1,4 @@
-# FxckStudio v2.0
+# FxckStudio v2.2
 
 > FxckStudio is a local, zero-API-key Rust video studio engineered to produce RickClips-style high-retention YouTube Shorts (9:16, 1080x1920 @ 30 fps) and 4:5 carousel decks (1080x1350). It is a lighter, faster, single-binary Rust alternative to heavier Electron/Node/Python AI video-agent stacks.
 
@@ -6,12 +6,13 @@
 - **Repository:** https://github.com/zackruce/fxckstudio
 - **Language & Binary:** Single native Rust binary (`fxckstudio.exe`, ~3.8 MB release core) with zero Node.js/Electron runtime bloat.
 - **Rendering Engine:** Warm headless Chromium/Brave/Edge CDP pool (`workers: 3`) piped directly into FFmpeg (`h264_nvenc` hardware encoding with automatic `libx264` fallback) — zero temporary frame files written to disk.
-- **Voice & Audio:** Local Qwen3-TTS (`Aiden`, 1.7B CustomVoice on CUDA, warm VRAM daemon) + `faster-whisper` word-level alignment (`data/words.json`), with transparent Windows SAPI fallback when `.venv-tts` is absent. Two-pass EBU R128 audio mastering to `-15 LUFS` with music ducking and built-in `@sfx/*` hits.
+- **Voice, Captions & Audio:** Local Qwen3-TTS (`Aiden`, 1.7B CustomVoice on CUDA, warm VRAM daemon) + `faster-whisper` word-level alignment (`data/words.json`) + automatic SRT/WebVTT caption export (`data/captions.srt`, `GET /api/captions`, `POST /api/captions/export`, Voice Lab WPM & live preview/copy), with transparent Windows SAPI fallback. Two-pass EBU R128 mastering to `-15 LUFS` with brickwall true-peak limiting (`TP=-1.5`, `alimiter=limit=0.85`), music ducking, and `@sfx/*` hits.
 - **Style Library:** 48 clean-room style packs (30 Faceless Shorts including `kinetic-short`, `story-card`, `diorama-3d`, `docu-broll`; 12 Carousel 4:5 decks; 6 AI Editor overlays) plus a Style Cloner (`style_clone_from_video`) that extracts pacing and palettes from reference MP4s.
 - **AI Integration:**
   - **32 MCP Tools** over stdio and HTTP (`POST /mcp`) + 6 MCP Prompts (`skills/*/SKILL.md`) + Memory Resources (`fxckstudio://memory/rules.json`).
   - **4 Single-Call Autonomous Tools:** `studio_produce_short`, `studio_run_agent`, `studio_fix_annotations`, `studio_provider_status`.
-  - **OpenAI-Compatible `/v1` API:** `GET /v1/models` and `POST /v1/chat/completions` (JSON + SSE `stream: true`, `tools`/`tool_calls`, `model: "fxckstudio-agent"` or direct provider pass-through).
+  - **OpenAI-Compatible `/v1` API:** `GET /v1/models`, `POST /v1/chat/completions`, `POST /v1/responses` (JSON + SSE streaming, `model: "fxckstudio-agent"` or direct provider pass-through), and `POST /v1/audio/speech` (`model: "fxckstudio-tts"`, `wav`/`mp3`/`ogg`/`opus`/`flac`/`pcm`).
+  - **Studio Operations & QoL:** Persistent `.fxckstudio/runs.jsonl` ledger (`GET/DELETE /api/runs` + Export tab Run History), `POST /api/projects/duplicate`, and `?` Keyboard Shortcuts cheat-sheet modal.
   - **8-Provider Engine:** `codex`, `claude`, `opencode`, `antigravity`, `openai`, `openai-compatible`, `gemini`, `ollama` (`auto` / `api` / `cli` transports).
 - **Zero-Leakage Process Hardening:** Windows Job Object (`JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`), explicit CDP/daemon teardown with `Drop` backstops, Qwen parent-PID watchdog, and flat VRAM per synthesis call.
 

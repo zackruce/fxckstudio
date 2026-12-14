@@ -4,19 +4,19 @@
 
 <br />
 
-[![Release v2.0.0](https://img.shields.io/badge/Release-v2.0.0-22c55e?logo=github&logoColor=white)](https://github.com/zackruce/fxckstudio/releases/latest)
+[![Release v2.2.0](https://img.shields.io/badge/Release-v2.2.0-22c55e?logo=github&logoColor=white)](https://github.com/zackruce/fxckstudio/releases/latest)
 [![Rust](https://img.shields.io/badge/Rust-2021%20Edition-orange?logo=rust&logoColor=white)](Cargo.toml)
 [![Binary Size](https://img.shields.io/badge/Core%20Binary-~3.9%20MB-18181b?logo=rust&logoColor=orange)](Cargo.toml)
 [![AI Ready](https://img.shields.io/badge/AI%20Ready-AGENTS.md%20%7C%20llms.txt-a855f7)](AGENTS.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![MCP Tools](https://img.shields.io/badge/MCP-32%20Tools%20%2B%20Prompts%2FResources-6366f1)](#connecting-via-mcp-32-tools)
-[![OpenAI API](https://img.shields.io/badge/OpenAI%20API-%2Fv1%20Chat%20%2B%20SSE%20%2B%20Tools-10b981)](#connecting-via-openai-compatible-v1-api)
+[![OpenAI API](https://img.shields.io/badge/OpenAI%20API-%2Fv1%20Chat%20%2B%20Responses%20%2B%20TTS-10b981)](#connecting-via-openai-compatible-v1-api)
 [![Style Packs](https://img.shields.io/badge/Style%20Packs-48%20Clean--Room-f59e0b)](#style-packs--creative-engine)
 [![AI Providers](https://img.shields.io/badge/AI%20Providers-8%20Engines%20(API%20%2B%20CLI)-ec4899)](#supported-ai-providers-8-provider-engine)
 
 **Built to mimic the viral, high-retention RickClips short-form style — as a lighter, faster, better-built Rust alternative to heavier AI video-agent stacks.**
 
-[Download (v2.0.0)](#download--releases) • [Example Clips](#-example-clips-rickclips-style) • [Why FxckStudio](#-why-fxckstudio-vs-heavy-video-agent-stacks) • [Architecture](#architecture) • [Quickstart Terminal](#cli--mcp-quickstart) • [Human Setup](#human-setup-guide) • [AI Agent Setup](#ai-agent-setup--connection-guide) • [FAQ](#faq) • [AGENTS.md](AGENTS.md) • [llms.txt](llms.txt)
+[Download (v2.2.0)](#download--releases) • [Example Clips](#-example-clips-rickclips-style) • [Why FxckStudio](#-why-fxckstudio-vs-heavy-video-agent-stacks) • [Architecture](#architecture) • [Quickstart Terminal](#cli--mcp-quickstart) • [Human Setup](#human-setup-guide) • [AI Agent Setup](#ai-agent-setup--connection-guide) • [FAQ](#faq) • [AGENTS.md](AGENTS.md) • [llms.txt](llms.txt)
 
 </div>
 
@@ -26,7 +26,7 @@
 
 From a single idea, FxckStudio produces broadcast-ready **9:16 YouTube Shorts (1080×1920 @ 30 fps)** and **4:5 social carousels (1080×1350)** by combining:
 - **32 MCP Tools** (stdio + HTTP `POST /mcp`), including 4 single-call autonomous orchestrators
-- **OpenAI-Compatible `/v1` API** (`GET /v1/models`, `POST /v1/chat/completions` with SSE streaming & tool calling)
+- **OpenAI-Compatible `/v1` API** (`GET /v1/models`, `POST /v1/chat/completions`, `POST /v1/responses` with JSON/SSE streaming & tool calling, and `POST /v1/audio/speech` local TTS gateway)
 - **8-Provider LLM & CLI Engine** (`codex`, `claude`, `opencode`, `antigravity`, `openai`, `openai-compatible`, `gemini`, `ollama`)
 - **Live Studio Web UI & Native WebView2 Desktop App** (`tao` + `wry`) with Circle-to-Edit visual annotations
 - **Warm Headless Chromium CDP → Piped NVENC FFmpeg Pipeline** (zero temp frame files, local Qwen3-TTS / SAPI voice, −15 LUFS EBU R128 mastering, automated QA)
@@ -100,7 +100,7 @@ flowchart TB
     subgraph Clients["Human & AI Operators"]
         UI["Native Desktop App (tao + wry WebView2)<br/>& Browser Studio UI (http://127.0.0.1:4173)"]
         MCPClients["MCP Clients (stdio / HTTP)<br/>Claude • Codex • OpenCode • Antigravity • Cursor • Muse"]
-        OpenAIClients["OpenAI SDK / Compatible Clients<br/>GET /v1/models • POST /v1/chat/completions"]
+        OpenAIClients["OpenAI SDK / Compatible Clients<br/>/v1/models • /v1/chat/completions • /v1/responses • /v1/audio/speech"]
     end
 
     subgraph Binary["fxckstudio.exe (~3.9 MB Single Rust Binary)"]
@@ -168,8 +168,9 @@ flowchart TB
 
 ### Deterministic Render, Voice & Zero-Leakage Guarantees
 - **Zero-Temp-File Rendering:** Warm Chromium pages seek deterministically (`window.__fpSeek` / `hf-parent` postMessage) and stream screenshots over CDP directly into FFmpeg (`h264_nvenc` with automatic `libx264` fallback; parallel `workers: 3`).
-- **Local Neural Voice + Word Timestamps:** Optional local Qwen3-TTS (`Aiden`, 1.7B CustomVoice on CUDA) + `faster-whisper` word alignment (`data/words.json`). Without `.venv-tts`, `backend: "auto"` falls back transparently to Windows SAPI.
-- **Broadcast-Ready Audio Mix:** Voice + ducked background music + built-in `@sfx/*` hits (`whoosh`, `impact`, `pop`, `riser`, `ding`, `tick`) mastered with two-pass EBU R128 loudnorm to **−15 LUFS**.
+- **Local Neural Voice, Word Timestamps & Auto-Captions:** Optional local Qwen3-TTS (`Aiden`, 1.7B CustomVoice on CUDA) + `faster-whisper` word alignment (`data/words.json`) with automatic sibling `data/captions.srt` generation, `GET /api/captions` (`srt`/`vtt`/`json`), `POST /api/captions/export`, and Voice Lab live WPM + SRT/VTT preview/copy. Without `.venv-tts`, `backend: "auto"` falls back transparently to Windows SAPI.
+- **Broadcast-Ready Audio Mix:** Voice + ducked background music + built-in `@sfx/*` hits (`whoosh`, `impact`, `pop`, `riser`, `ding`, `tick`) mastered with two-pass EBU R128 loudnorm to **−15 LUFS** (`TP=-1.5` + brickwall `alimiter=limit=0.85:level=false` true-peak ceiling).
+- **Production Ledger & Studio QoL:** Persistent `.fxckstudio/runs.jsonl` run ledger (`GET/DELETE /api/runs` + Export tab Run History card), `POST /api/projects/duplicate` project cloning (skipping `out/` & `qa/`), and a `?` Keyboard Shortcuts cheat-sheet modal.
 - **Zero-Leakage Hardening:** Windows Job Object (`JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`), explicit CDP/daemon shutdown with `Drop` backstops, Qwen parent-PID watchdog (~2 s), and flat VRAM per synthesis call (`torch.inference_mode()` + CUDA cache release).
 
 ---
@@ -193,9 +194,9 @@ Inspect live provider readiness at any time via `GET /api/providers`, MCP `studi
 
 ## Download & Releases
 
-Grab the prebuilt Windows x64 binary directly from **[GitHub Releases (v2.0.0)](https://github.com/zackruce/fxckstudio/releases/latest)**:
+Grab the prebuilt Windows x64 binary directly from **[GitHub Releases (v2.2.0)](https://github.com/zackruce/fxckstudio/releases/latest)**:
 
-- **[`fxckstudio-v2.0.0-windows-x64.zip`](https://github.com/zackruce/fxckstudio/releases/download/v2.0.0/fxckstudio-v2.0.0-windows-x64.zip)** — Prebuilt `fxckstudio.exe` (~3.9 MB single native Rust binary), `README.md`, `LICENSE`, and `.env.example`.
+- **[`fxckstudio-v2.2.0-windows-x64.zip`](https://github.com/zackruce/fxckstudio/releases/download/v2.2.0/fxckstudio-v2.2.0-windows-x64.zip)** — Prebuilt `fxckstudio.exe` (~3.9 MB single native Rust binary), `README.md`, `LICENSE`, and `.env.example`.
 
 > **Prefer automated setup?** Give `https://github.com/zackruce/fxckstudio` to your local AI coding agent and ask it to clone and set it up on your PC (it will follow [`AGENTS.md`](AGENTS.md)).
 
@@ -236,7 +237,7 @@ Grab the prebuilt Windows x64 binary directly from **[GitHub Releases (v2.0.0)](
 git clone https://github.com/zackruce/fxckstudio.git
 cd fxckstudio
 
-# Run the full Rust unit test suite (70 tests, 0 warnings)
+# Run the full Rust unit test suite (77 tests, 0 warnings)
 cargo test --quiet
 
 # Build the optimized release binary -> target\release\fxckstudio.exe
@@ -347,14 +348,19 @@ For workspace-local stdio MCP, copy `.mcp.json.example` to `.mcp.json` (gitignor
 Start the server (`fxckstudio.exe serve --headless --port 4173`) and point any OpenAI SDK or client at `http://127.0.0.1:4173/v1`:
 
 ```powershell
-# List models (fxckstudio-agent + configured provider models)
+# List models (fxckstudio-agent, fxckstudio-tts + configured provider models)
 curl http://127.0.0.1:4173/v1/models
 
-# Trigger autonomous multi-turn production via chat completions (supports stream: true & tools)
-curl -X POST http://127.0.0.1:4173/v1/chat/completions `
+# Trigger autonomous multi-turn production via Chat Completions or Responses API (JSON + SSE)
+curl -X POST http://127.0.0.1:4173/v1/responses `
   -H "Content-Type: application/json" `
   -H "Authorization: Bearer local" `
-  -d '{"model":"fxckstudio-agent","messages":[{"role":"user","content":"Create a 10-second kinetic-short explaining Rust ownership and render it."}]}'
+  -d '{"model":"fxckstudio-agent","input":"Create a 10-second kinetic-short explaining Rust ownership and render it."}'
+
+# Local OpenAI-compatible TTS synthesis (wav, mp3, opus, flac, pcm)
+curl -X POST http://127.0.0.1:4173/v1/audio/speech `
+  -H "Content-Type: application/json" `
+  -d '{"model":"fxckstudio-tts","voice":"alloy","input":"Welcome to FxckStudio.","response_format":"wav"}' -o speech.wav
 ```
 
 ---
@@ -362,7 +368,7 @@ curl -X POST http://127.0.0.1:4173/v1/chat/completions `
 ## CLI Reference & Verification Gates
 
 <details>
-<summary><strong>⌨️ CLI Reference & Headless Verification Suites (70 Rust Tests + 259 E2E Checks)</strong></summary>
+<summary><strong>⌨️ CLI Reference & Headless Verification Suites (77 Rust Tests + 266 E2E Checks)</strong></summary>
 
 <br />
 
@@ -388,8 +394,8 @@ cargo test --quiet
 cargo build --release
 
 # End-to-end headless verification suites
-python -X utf8 scripts\verify_ui.py     # 64/64 UI + zero JS/console error checks
-python -X utf8 scripts\verify_mcp.py    # 167/167 MCP, provider, /v1, render & QA checks
+python -X utf8 scripts\verify_ui.py     # 69/69 UI + zero JS/console error checks
+python -X utf8 scripts\verify_mcp.py    # 169/169 MCP, provider, /v1, render & QA checks
 python -X utf8 scripts\verify_leaks.py  # 28/28 process, VRAM & temp-dir zero-leakage checks
 ```
 

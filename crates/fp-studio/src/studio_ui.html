@@ -2999,6 +2999,8 @@ projectSwitcher.onchange = async () => {
 
 // Direct Layer Editor (Pro Mode)
 function populateLayerOptions(layers) {
+  const existing = [...editLayerSelect.options].map((o) => o.value);
+  if (existing.length === layers.length && existing.every((v, i) => v === layers[i])) return;
   const prev = editLayerSelect.value;
   editLayerSelect.innerHTML = '';
   layers.forEach((id) => {
