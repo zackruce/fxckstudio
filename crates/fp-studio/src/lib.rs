@@ -969,6 +969,137 @@ async fn handle_http(req: Request<Incoming>, state: StudioState) -> Response<Ful
         return json_resp(StatusCode::OK, &json!({ "words": list }));
     }
 
+    // ---- GET /api/captions: export active project's captions as SRT, WebVTT, or JSON ----
+    if method == http::Method::GET && decoded == "/api/captions" {
+        let query = req.uri().query().unwrap_or("");
+        let format = query_param(query, "format")
+            .unwrap_or_else(|| "srt".to_string())
+            .to_ascii_lowercase();
+        let max_words: usize = query_param(query, "max_words")
+            .and_then(|v| v.parse::<usize>().ok())
+            .unwrap_or(4)
+            .clamp(1, 16);
+        let download = query_param(query, "download")
+            .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
+            .unwrap_or(false);
+        let dir = state.get_project_dir().await;
+        let words_path = dir.join("data").join("words.json");
+        let timings: Vec<fp_render::voice::WordTiming> = std::fs::read_to_string(&words_path)
+            .ok()
+            .and_then(|raw| serde_json::from_str(&raw).ok())
+            .unwrap_or_default();
+        let project_slug = dir
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("captions");
+        match format.as_str() {
+            "vtt" | "webvtt" => {
+                let vtt = fp_render::voice::word_timings_to_vtt(&timings, max_words);
+                let mut builder = Response::builder()
+                    .status(StatusCode::OK)
+                    .header("Content-Type", "text/vtt; charset=utf-8")
+                    .header("Cache-Control", "no-store");
+                if download {
+                    builder = builder.header(
+                        "Content-Disposition",
+                        format!("attachment; filename=\"{project_slug}.vtt\""),
+                    );
+                }
+                return builder.body(Full::new(Bytes::from(vtt))).unwrap();
+            }
+            "json" => {
+                let cues = fp_render::voice::group_word_timings_into_cues(&timings, max_words, 32, 0.45);
+                let srt = fp_render::voice::word_timings_to_srt(&timings, max_words);
+                let vtt = fp_render::voice::word_timings_to_vtt(&timings, max_words);
+                return json_resp(
+                    StatusCode::OK,
+                    &json!({
+                        "word_count": timings.len(),
+                        "cue_count": cues.len(),
+                        "max_words": max_words,
+                        "cues": cues,
+                        "srt": srt,
+                        "vtt": vtt,
+                    }),
+                );
+            }
+            _ => {
+                let srt = fp_render::voice::word_timings_to_srt(&timings, max_words);
+                let mut builder = Response::builder()
+                    .status(StatusCode::OK)
+                    .header("Content-Type", "application/x-subrip; charset=utf-8")
+                    .header("Cache-Control", "no-store");
+                if download {
+                    builder = builder.header(
+                        "Content-Disposition",
+                        format!("attachment; filename=\"{project_slug}.srt\""),
+                    );
+                }
+                return builder.body(Full::new(Bytes::from(srt))).unwrap();
+            }
+        }
+    }
+
+    // ---- POST /api/captions/export: write out/captions.srt and out/captions.vtt ----
+    if method == http::Method::POST && decoded == "/api/captions/export" {
+        let bytes = req
+            .into_body()
+            .collect()
+            .await
+            .map(|b| b.to_bytes())
+            .unwrap_or_default();
+        let parsed: Value = serde_json::from_slice(&bytes).unwrap_or_else(|_| json!({}));
+        let max_words = parsed["max_words"]
+            .as_u64()
+            .map(|v| (v as usize).clamp(1, 16))
+            .unwrap_or(4);
+        let dir = state.get_project_dir().await;
+        let words_path = dir.join("data").join("words.json");
+        let timings: Vec<fp_render::voice::WordTiming> = std::fs::read_to_string(&words_path)
+            .ok()
+            .and_then(|raw| serde_json::from_str(&raw).ok())
+            .unwrap_or_default();
+        if timings.is_empty() {
+            return json_resp(
+                StatusCode::BAD_REQUEST,
+                &json!({ "error": "No word timings found in data/words.json. Generate a voiceover first." }),
+            );
+        }
+        let out_dir = dir.join("out");
+        let _ = std::fs::create_dir_all(&out_dir);
+        let srt_path = out_dir.join("captions.srt");
+        let vtt_path = out_dir.join("captions.vtt");
+        let srt = fp_render::voice::word_timings_to_srt(&timings, max_words);
+        let vtt = fp_render::voice::word_timings_to_vtt(&timings, max_words);
+        let cues = fp_render::voice::group_word_timings_into_cues(&timings, max_words, 32, 0.45);
+        if let Err(e) = std::fs::write(&srt_path, &srt) {
+            return json_resp(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                &json!({ "error": format!("Failed to write captions.srt: {e}") }),
+            );
+        }
+        if let Err(e) = std::fs::write(&vtt_path, &vtt) {
+            return json_resp(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                &json!({ "error": format!("Failed to write captions.vtt: {e}") }),
+            );
+        }
+        state.broadcast_activity(&format!(
+            "Exported {} caption cues to out/captions.srt and out/captions.vtt",
+            cues.len()
+        ));
+        return json_resp(
+            StatusCode::OK,
+            &json!({
+                "ok": true,
+                "cue_count": cues.len(),
+                "word_count": timings.len(),
+                "srt_path": clean_path_string(&srt_path),
+                "vtt_path": clean_path_string(&vtt_path),
+            }),
+        );
+    }
+
     // ---- GET /api/assets: project assets + built-in SFX soundboard ----
     if method == http::Method::GET && decoded == "/api/assets" {
         let dir = state.get_project_dir().await;
@@ -2753,14 +2884,32 @@ fn guess_mime(path: &Path) -> &'static str {
         "avif" => "image/avif",
         "ico" => "image/x-icon",
         "txt" => "text/plain; charset=utf-8",
+        "srt" => "application/x-subrip; charset=utf-8",
+        "vtt" => "text/vtt; charset=utf-8",
         "xml" => "application/xml",
         _ => "application/octet-stream",
     }
 }
 
+fn query_param(query: &str, key: &str) -> Option<String> {
+    for pair in query.split('&') {
+        if pair.is_empty() {
+            continue;
+        }
+        let (k, v) = match pair.split_once('=') {
+            Some((k, v)) => (k, v),
+            None => (pair, ""),
+        };
+        if k == key {
+            return Some(percent_decode_str(v).decode_utf8_lossy().into_owned());
+        }
+    }
+    None
+}
+
 #[cfg(test)]
 mod tests {
-    use super::parse_byte_range;
+    use super::{parse_byte_range, query_param};
 
     #[test]
     fn byte_range_parsing_cases() {
@@ -2772,5 +2921,16 @@ mod tests {
         assert_eq!(parse_byte_range("bytes=50-10", 1000), None);
         assert_eq!(parse_byte_range("bytes=0-10", 0), None);
         assert_eq!(parse_byte_range("items=0-10", 100), None);
+    }
+
+    #[test]
+    fn query_param_parses_encoded_values() {
+        let q = "format=vtt&max_words=3&download=1&name=hello%20world";
+        assert_eq!(query_param(q, "format").as_deref(), Some("vtt"));
+        assert_eq!(query_param(q, "max_words").as_deref(), Some("3"));
+        assert_eq!(query_param(q, "download").as_deref(), Some("1"));
+        assert_eq!(query_param(q, "name").as_deref(), Some("hello world"));
+        assert_eq!(query_param(q, "missing"), None);
+        assert_eq!(query_param("", "format"), None);
     }
 }

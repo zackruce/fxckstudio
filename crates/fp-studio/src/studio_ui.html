@@ -1878,6 +1878,10 @@
           </div>
           <button id="btn-export-panel" class="btn-primary">Render & Export MP4</button>
           <button id="btn-open-output">Show Finished MP4 in Explorer</button>
+          <div style="display:flex;gap:8px;">
+            <button id="btn-captions-srt" style="flex:1;" title="Download YouTube / CapCut / TikTok SubRip (.srt) captions">Export .SRT</button>
+            <button id="btn-captions-vtt" style="flex:1;" title="Download WebVTT (.vtt) captions">Export .VTT</button>
+          </div>
           <button id="btn-carousel-export" class="pro-only" title="Export one PNG per carousel slide into out/carousel/">Export Slide PNGs (Carousel)</button>
         </div>
         <div class="sec-row">
@@ -4400,6 +4404,25 @@ Object.assign(FX, {
   if (fixAnnBtn) fixAnnBtn.addEventListener('click', () => FX.fixAnnotationsRun());
   const proBtn = FX.$('btn-mode-pro');
   if (proBtn) proBtn.addEventListener('click', () => FX.loadApiSettings());
+  const downloadCaptions = async (fmt) => {
+    try {
+      const r = await FX.jpost('/api/captions/export', { max_words: 4 });
+      const a = document.createElement('a');
+      a.href = '/api/captions?format=' + encodeURIComponent(fmt) + '&download=1&max_words=4';
+      a.download = 'captions.' + fmt;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      if (typeof toast === 'function') toast('Exported ' + (r.cue_count || 0) + ' caption cues (.' + fmt.toUpperCase() + ')');
+    } catch (e) {
+      if (typeof toast === 'function') toast('Captions export: ' + (e.message || e));
+    }
+  };
+  const srtBtn = FX.$('btn-captions-srt');
+  if (srtBtn) srtBtn.addEventListener('click', () => downloadCaptions('srt'));
+  const vttBtn = FX.$('btn-captions-vtt');
+  if (vttBtn) vttBtn.addEventListener('click', () => downloadCaptions('vtt'));
+
   const carouselBtn = FX.$('btn-carousel-export');
   if (carouselBtn) carouselBtn.addEventListener('click', async () => {
     carouselBtn.textContent = 'Exporting slides…';

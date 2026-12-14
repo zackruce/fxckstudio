@@ -744,7 +744,14 @@ def main():
         check("Pro Mode reveals API settings + agent runner",
               cdp.evaluate("!!document.getElementById('api-provider')") is True
               and cdp.evaluate("!!document.getElementById('agent-run-btn')") is True
-              and cdp.evaluate("!!document.getElementById('btn-carousel-export')") is True)
+              and cdp.evaluate("!!document.getElementById('btn-carousel-export')") is True
+              and cdp.evaluate("!!document.getElementById('btn-captions-srt')") is True
+              and cdp.evaluate("!!document.getElementById('btn-captions-vtt')") is True)
+        cap_json = cdp.evaluate(
+            "fetch('/api/captions?format=json&max_words=4').then(r=>r.json())"
+            ".then(d=>typeof d.cue_count==='number'&&typeof d.srt==='string'&&typeof d.vtt==='string'&&d.vtt.startsWith('WEBVTT'))")
+        check("GET /api/captions?format=json returns cues, SRT, and WebVTT",
+              cap_json is True, f"ok={cap_json}")
         agent_needs_key = cdp.evaluate(
             "fetch('/api/agent/run',{method:'POST',headers:{'Content-Type':'application/json'},"
             "body:JSON.stringify({prompt:'verify ui probe'})}).then(r=>r.json())"

@@ -70,6 +70,9 @@ pub struct VoiceReport {
     /// Normalized Qwen3 speaker (e.g. `"Aiden"`), Qwen3 backend only.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub speaker: Option<String>,
+    /// Auto-generated sibling SubRip (`data/captions.srt`) path when captions were written.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub srt_path: Option<String>,
 }
 
 /// One spoken word with contiguous `[start, end]` seconds — the exact
@@ -789,6 +792,165 @@ fn default_words_path_for(out_wav: &Path) -> PathBuf {
     }
 }
 
+/// Derive the default sibling SubRip subtitle path (`captions.srt`) next to `words_path`.
+pub fn default_srt_path_for(words_path: &Path) -> PathBuf {
+    match words_path.parent() {
+        Some(dir) if !dir.as_os_str().is_empty() => dir.join("captions.srt"),
+        _ => PathBuf::from("captions.srt"),
+    }
+}
+
+/// A single grouped subtitle cue (typically 2-4 words for vertical short-form video).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct CaptionCue {
+    pub index: usize,
+    pub start: f64,
+    pub end: f64,
+    pub text: String,
+}
+
+/// Format a non-negative timestamp in seconds as `HH:MM:SS,mmm` (SubRip / SRT).
+pub fn format_srt_timestamp(secs: f64) -> String {
+    format_caption_timestamp(secs, ',')
+}
+
+/// Format a non-negative timestamp in seconds as `HH:MM:SS.mmm` (WebVTT).
+pub fn format_vtt_timestamp(secs: f64) -> String {
+    format_caption_timestamp(secs, '.')
+}
+
+fn format_caption_timestamp(secs: f64, decimal_sep: char) -> String {
+    let clamped = if secs.is_finite() && secs > 0.0 {
+        secs
+    } else {
+        0.0
+    };
+    let total_ms = (clamped * 1000.0).round() as u64;
+    let ms = total_ms % 1000;
+    let total_s = total_ms / 1000;
+    let s = total_s % 60;
+    let total_m = total_s / 60;
+    let m = total_m % 60;
+    let h = total_m / 60;
+    format!("{h:02}:{m:02}:{s:02}{decimal_sep}{ms:03}")
+}
+
+/// Group word-level timings into readable short-form caption cues.
+/// Splits cues when hitting `max_words_per_cue`, `max_chars_per_cue`, a speech
+/// gap exceeding `max_pause_s`, or sentence-ending punctuation (`.`, `!`, `?`).
+pub fn group_word_timings_into_cues(
+    timings: &[WordTiming],
+    max_words_per_cue: usize,
+    max_chars_per_cue: usize,
+    max_pause_s: f64,
+) -> Vec<CaptionCue> {
+    let max_words = max_words_per_cue.clamp(1, 16);
+    let max_chars = max_chars_per_cue.max(8);
+    let pause_limit = if max_pause_s.is_finite() && max_pause_s > 0.0 {
+        max_pause_s
+    } else {
+        0.45
+    };
+    let mut cues = Vec::new();
+    let mut buf: Vec<&WordTiming> = Vec::new();
+    let mut char_len = 0usize;
+
+    let flush = |buf: &mut Vec<&WordTiming>, cues: &mut Vec<CaptionCue>| {
+        if buf.is_empty() {
+            return;
+        }
+        let start = buf.first().map(|w| w.start).unwrap_or(0.0).max(0.0);
+        let raw_end = buf.last().map(|w| w.end).unwrap_or(start);
+        let end = if raw_end > start {
+            raw_end
+        } else {
+            start + 0.1
+        };
+        let text = buf
+            .iter()
+            .map(|w| w.word.trim())
+            .filter(|w| !w.is_empty())
+            .collect::<Vec<_>>()
+            .join(" ");
+        if !text.is_empty() {
+            cues.push(CaptionCue {
+                index: cues.len() + 1,
+                start,
+                end,
+                text,
+            });
+        }
+        buf.clear();
+    };
+
+    for w in timings {
+        let trimmed = w.word.trim();
+        if trimmed.is_empty() {
+            continue;
+        }
+        if let Some(prev) = buf.last() {
+            let gap = w.start - prev.end;
+            let next_chars = char_len + 1 + trimmed.chars().count();
+            if buf.len() >= max_words || next_chars > max_chars || gap > pause_limit {
+                flush(&mut buf, &mut cues);
+                char_len = 0;
+            }
+        }
+        if buf.is_empty() {
+            char_len = trimmed.chars().count();
+        } else {
+            char_len += 1 + trimmed.chars().count();
+        }
+        buf.push(w);
+        if trimmed.ends_with('.') || trimmed.ends_with('!') || trimmed.ends_with('?') {
+            flush(&mut buf, &mut cues);
+            char_len = 0;
+        }
+    }
+    flush(&mut buf, &mut cues);
+    cues
+}
+
+/// Render word-level timings as a valid UTF-8 SubRip (`.srt`) subtitle file.
+pub fn word_timings_to_srt(timings: &[WordTiming], max_words_per_cue: usize) -> String {
+    let cues = group_word_timings_into_cues(timings, max_words_per_cue, 32, 0.45);
+    let mut out = String::new();
+    for cue in cues {
+        out.push_str(&format!(
+            "{}
+{} --> {}
+{}
+
+",
+            cue.index,
+            format_srt_timestamp(cue.start),
+            format_srt_timestamp(cue.end),
+            cue.text
+        ));
+    }
+    out
+}
+
+/// Render word-level timings as a valid UTF-8 WebVTT (`.vtt`) subtitle file.
+pub fn word_timings_to_vtt(timings: &[WordTiming], max_words_per_cue: usize) -> String {
+    let cues = group_word_timings_into_cues(timings, max_words_per_cue, 32, 0.45);
+    let mut out = String::from("WEBVTT
+
+");
+    for cue in cues {
+        out.push_str(&format!(
+            "{} --> {}
+{}
+
+",
+            format_vtt_timestamp(cue.start),
+            format_vtt_timestamp(cue.end),
+            cue.text
+        ));
+    }
+    out
+}
+
 /// PowerShell SAPI driver. Inputs arrive via environment variables
 /// (`FP_VOICE_TEXT`, `FP_VOICE_NAME`, `FP_VOICE_RATE`, `FP_VOICE_OUT`)
 /// so no script text is ever interpolated into the command line.
@@ -1159,6 +1321,13 @@ pub async fn generate_voice(req: &VoiceRequest) -> RenderResult<VoiceReport> {
     };
     let words_json = serde_json::to_string_pretty(&timings)?;
     std::fs::write(&words_path, format!("{words_json}\n"))?;
+    let srt_path = default_srt_path_for(&words_path);
+    let srt_text = word_timings_to_srt(&timings, 4);
+    let srt_written = if !srt_text.is_empty() && std::fs::write(&srt_path, &srt_text).is_ok() {
+        Some(fp_core::clean_path_string(&srt_path))
+    } else {
+        None
+    };
 
     Ok(VoiceReport {
         output_path: fp_core::clean_path_string(&req.out_wav),
@@ -1171,6 +1340,7 @@ pub async fn generate_voice(req: &VoiceRequest) -> RenderResult<VoiceReport> {
         model_id: None,
         device: None,
         speaker: None,
+        srt_path: srt_written,
     })
 }
 
@@ -1246,11 +1416,17 @@ pub async fn generate_voice_dispatch(
         .and_then(|raw| serde_json::from_str::<Vec<WordTiming>>(&raw).ok())
         .unwrap_or_default();
     let aligned = align_script_to_whisper(text, &whisper_timings, duration_s);
+    let mut srt_written = None;
     if !aligned.is_empty() {
         std::fs::write(
             &words_path,
             format!("{}\n", serde_json::to_string_pretty(&aligned)?),
         )?;
+        let srt_path = default_srt_path_for(&words_path);
+        let srt_text = word_timings_to_srt(&aligned, 4);
+        if !srt_text.is_empty() && std::fs::write(&srt_path, &srt_text).is_ok() {
+            srt_written = Some(fp_core::clean_path_string(&srt_path));
+        }
     }
     let voice_used = if report.voice_used.contains(&speaker) {
         report.voice_used.clone()
@@ -1270,6 +1446,7 @@ pub async fn generate_voice_dispatch(
         model_id: Some(report.model_id.clone()).filter(|s| !s.is_empty()),
         device: Some(report.device.clone()).filter(|s| !s.is_empty()),
         speaker: Some(speaker),
+        srt_path: srt_written,
     })
 }
 
@@ -1602,5 +1779,47 @@ mod tests {
         assert_eq!(p, Path::new("D:/proj/data/words.json"));
         let rel = default_words_path_for(Path::new("audio/voice.wav"));
         assert_eq!(rel, Path::new("data/words.json"));
+        assert_eq!(
+            default_srt_path_for(Path::new("D:/proj/data/words.json")),
+            Path::new("D:/proj/data/captions.srt")
+        );
+    }
+
+    #[test]
+    fn caption_timestamp_formatting_and_rounding() {
+        assert_eq!(format_srt_timestamp(0.0), "00:00:00,000");
+        assert_eq!(format_srt_timestamp(-2.5), "00:00:00,000");
+        assert_eq!(format_srt_timestamp(1.234), "00:00:01,234");
+        assert_eq!(format_srt_timestamp(59.9999), "00:01:00,000");
+        assert_eq!(format_srt_timestamp(3661.05), "01:01:01,050");
+        assert_eq!(format_vtt_timestamp(12.345), "00:00:12.345");
+    }
+
+    #[test]
+    fn caption_grouping_splits_on_punctuation_pauses_and_limits() {
+        let words = vec![
+            WordTiming { word: "Wait.".into(), start: 0.0, end: 0.4 },
+            WordTiming { word: "Stop".into(), start: 0.4, end: 0.7 },
+            WordTiming { word: "scrolling".into(), start: 0.7, end: 1.1 },
+            WordTiming { word: "right".into(), start: 1.8, end: 2.1 },
+            WordTiming { word: "now".into(), start: 2.1, end: 2.4 },
+            WordTiming { word: "and".into(), start: 2.4, end: 2.6 },
+            WordTiming { word: "watch".into(), start: 2.6, end: 2.9 },
+            WordTiming { word: "this".into(), start: 2.9, end: 3.2 },
+        ];
+        let cues = group_word_timings_into_cues(&words, 4, 32, 0.45);
+        assert_eq!(cues.len(), 4);
+        assert_eq!(cues[0].text, "Wait.");
+        assert_eq!(cues[1].text, "Stop scrolling");
+        assert_eq!(cues[2].text, "right now and watch");
+        assert_eq!(cues[3].text, "this");
+
+        let srt = word_timings_to_srt(&words, 4);
+        assert!(srt.starts_with("1\n00:00:00,000 --> 00:00:00,400\nWait.\n\n"));
+        assert!(srt.contains("3\n00:00:01,800 --> 00:00:02,900\nright now and watch"));
+
+        let vtt = word_timings_to_vtt(&words, 4);
+        assert!(vtt.starts_with("WEBVTT\n\n00:00:00.000 --> 00:00:00.400\nWait."));
+        assert!(group_word_timings_into_cues(&[], 4, 32, 0.45).is_empty());
     }
 }
