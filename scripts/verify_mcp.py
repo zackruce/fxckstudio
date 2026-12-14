@@ -626,9 +626,34 @@ def main():
         with urllib.request.urlopen(f"{base}/v1/models", timeout=10) as resp:
             vm = json.loads(resp.read().decode("utf-8"))
         mids = {m.get("id") for m in vm.get("data", []) if isinstance(m, dict)}
-        check("GET /v1/models exposes fxckstudio-agent + providers",
-              vm.get("object") == "list" and {"fxckstudio-agent", "codex", "claude", "opencode", "antigravity"}.issubset(mids),
+        check("GET /v1/models exposes fxckstudio-agent + fxckstudio-tts + providers",
+              vm.get("object") == "list" and {"fxckstudio-agent", "fxckstudio-tts", "codex", "claude", "opencode", "antigravity"}.issubset(mids),
               f"models={sorted(mids)}")
+        req_resp = urllib.request.Request(
+            f"{base}/v1/responses",
+            data=json.dumps({"model": "fxckstudio-agent", "input": ""}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            urllib.request.urlopen(req_resp, timeout=10)
+            resp_400 = False
+        except urllib.error.HTTPError as e:
+            body_err = json.loads(e.read().decode("utf-8"))
+            resp_400 = e.code == 400 and "error" in body_err
+        check("POST /v1/responses validates empty input with 400 OpenAI error", resp_400)
+        req_tts = urllib.request.Request(
+            f"{base}/v1/audio/speech",
+            data=json.dumps({"model": "sapi", "voice": "alloy", "input": "FxckStudio ready.", "response_format": "wav"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req_tts, timeout=30) as tts_r:
+            wav_bytes = tts_r.read()
+            ct = tts_r.headers.get("Content-Type", "")
+            check("POST /v1/audio/speech synthesizes valid WAV audio",
+                  tts_r.status == 200 and "audio/wav" in ct and wav_bytes[:4] == b"RIFF" and len(wav_bytes) > 1000,
+                  f"status={tts_r.status} ct={ct} bytes={len(wav_bytes)}")
         # ---- FxckStudio 2.0: prompts / resources / skills / memory / picker ----
         pl = server.rpc("prompts/list")["result"]["prompts"]
         pnames = [p["name"] for p in pl]

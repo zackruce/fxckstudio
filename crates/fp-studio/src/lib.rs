@@ -1908,9 +1908,12 @@ async fn handle_http(req: Request<Incoming>, state: StudioState) -> Response<Ful
         };
     }
 
-    // ---- OpenAI-compatible API (`/v1/models`, `/v1/chat/completions`) ----
+    // ---- OpenAI-compatible API (`/v1/models`, `/v1/chat/completions`, `/v1/responses`, `/v1/audio/speech`) ----
     if method == http::Method::OPTIONS
-        && (decoded == "/v1/models" || decoded == "/v1/chat/completions")
+        && (decoded == "/v1/models"
+            || decoded == "/v1/chat/completions"
+            || decoded == "/v1/responses"
+            || decoded == "/v1/audio/speech")
     {
         return crate::openai_api::cors_preflight_response();
     }
@@ -1928,6 +1931,30 @@ async fn handle_http(req: Request<Incoming>, state: StudioState) -> Response<Ful
             }
         };
         return crate::openai_api::handle_chat_completions(&state, &bytes).await;
+    }
+    if method == http::Method::POST && decoded == "/v1/responses" {
+        let bytes = match req.into_body().collect().await {
+            Ok(b) => b.to_bytes(),
+            Err(_) => {
+                return json_resp(
+                    StatusCode::BAD_REQUEST,
+                    &json!({ "error": { "message": "invalid body", "type": "invalid_request_error" } }),
+                )
+            }
+        };
+        return crate::openai_api::handle_responses(&state, &bytes).await;
+    }
+    if method == http::Method::POST && decoded == "/v1/audio/speech" {
+        let bytes = match req.into_body().collect().await {
+            Ok(b) => b.to_bytes(),
+            Err(_) => {
+                return json_resp(
+                    StatusCode::BAD_REQUEST,
+                    &json!({ "error": { "message": "invalid body", "type": "invalid_request_error" } }),
+                )
+            }
+        };
+        return crate::openai_api::handle_audio_speech(&state, &bytes).await;
     }
 
     // ---- Live provider status (Codex / Claude / OpenCode / Antigravity / OpenAI / Gemini / Ollama) ----
