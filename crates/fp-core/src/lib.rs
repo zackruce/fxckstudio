@@ -557,6 +557,61 @@ impl StudioRoot {
         Ok(meta)
     }
 
+    /// Duplicate an existing project into a new folder under `projects/<new_name>`,
+    /// skipping heavy `out/` renders and undo snapshots so clones stay fast and clean.
+    pub fn duplicate_project(
+        &self,
+        source_name_or_path: &str,
+        new_name: &str,
+    ) -> CoreResult<ProjectMeta> {
+        let src_dir = self.resolve_project(source_name_or_path)?;
+        let safe_name = slugify(new_name);
+        if safe_name.is_empty() {
+            return Err(CoreError::Patch(
+                "new project name must contain at least one alphanumeric character".into(),
+            ));
+        }
+        let target = self.projects_dir.join(&safe_name);
+        if target.exists() {
+            return Err(CoreError::AlreadyExists(clean_path_string(&target)));
+        }
+        fs::create_dir_all(&target)?;
+        for entry in WalkDir::new(&src_dir).into_iter().filter_map(|e| e.ok()) {
+            let p = entry.path();
+            let Ok(rel) = p.strip_prefix(&src_dir) else {
+                continue;
+            };
+            if rel.as_os_str().is_empty() {
+                continue;
+            }
+            let first = rel
+                .components()
+                .next()
+                .and_then(|c| c.as_os_str().to_str())
+                .unwrap_or("");
+            if first.eq_ignore_ascii_case("out") || first.eq_ignore_ascii_case("qa") {
+                continue;
+            }
+            let dest = target.join(rel);
+            if entry.file_type().is_dir() {
+                fs::create_dir_all(&dest)?;
+            } else if entry.file_type().is_file() {
+                if let Some(parent) = dest.parent() {
+                    fs::create_dir_all(parent)?;
+                }
+                fs::copy(p, &dest)?;
+            }
+        }
+        let mut meta = self.inspect_project_dir(&target)?;
+        meta.name = safe_name;
+        meta.path = clean_path_string(&target);
+        fs::write(
+            target.join("project.json"),
+            serde_json::to_string_pretty(&meta)?,
+        )?;
+        Ok(meta)
+    }
+
     pub fn read_step_guide(&self, project_dir: &Path) -> CoreResult<serde_json::Value> {
         let meta = self.inspect_project_dir(project_dir)?;
         let skill_md = if project_dir.join("SKILL.md").is_file() {
@@ -2078,5 +2133,47 @@ mod tests {
         assert!(read_annotations(&dir).expect("empty").is_empty());
 
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn duplicate_project_clones_assets_and_skips_out_dir() {
+        let root_dir = temp_root("dup-proj");
+        let projects_dir = root_dir.join("projects");
+        let styles_dir = root_dir.join("styles");
+        fs::create_dir_all(&projects_dir).unwrap();
+        fs::create_dir_all(&styles_dir).unwrap();
+
+        let src = projects_dir.join("alpha");
+        fs::create_dir_all(src.join("out")).unwrap();
+        fs::create_dir_all(src.join("data")).unwrap();
+        fs::write(
+            src.join("project.json"),
+            serde_json::to_string_pretty(&serde_json::json!({
+                "name": "alpha",
+                "path": clean_path_string(&src),
+                "style_id": "demo",
+                "width": 1080,
+                "height": 1920,
+                "fps": 30,
+                "duration_s": 10.0,
+                "entry_html": "index.html"
+            }))
+            .unwrap(),
+        )
+        .unwrap();
+        fs::write(src.join("index.html"), "<h1>Alpha</h1>").unwrap();
+        fs::write(src.join("data/words.json"), "[]").unwrap();
+        fs::write(src.join("out/alpha.mp4"), "fake-mp4").unwrap();
+
+        let root = StudioRoot::new(root_dir.clone()).unwrap();
+        let cloned = root.duplicate_project("alpha", "Beta Cut!").unwrap();
+        assert_eq!(cloned.name, "beta-cut");
+        let dest = projects_dir.join("beta-cut");
+        assert!(dest.join("index.html").is_file());
+        assert!(dest.join("data/words.json").is_file());
+        assert!(!dest.join("out/alpha.mp4").exists());
+        assert!(root.duplicate_project("alpha", "Beta Cut!").is_err());
+
+        let _ = fs::remove_dir_all(&root_dir);
     }
 }

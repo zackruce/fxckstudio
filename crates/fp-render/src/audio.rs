@@ -206,7 +206,7 @@ pub fn build_filter_complex(
     duck_music: bool,
     target_lufs: f64,
 ) -> String {
-    let loudnorm = format!("loudnorm=I={target_lufs}:TP=-1.2:LRA=7");
+    let loudnorm = format!("loudnorm=I={target_lufs}:TP=-1.5:LRA=7,alimiter=limit=0.85:level=false");
     build_graph_with_loudnorm(has_voice, has_music, sfx, music_gain_db, duck_music, &loudnorm)
 }
 
@@ -222,7 +222,7 @@ pub fn build_pass1_filter_complex(
     duck_music: bool,
     target_lufs: f64,
 ) -> String {
-    let loudnorm = format!("loudnorm=I={target_lufs}:TP=-1.2:LRA=7:print_format=json");
+    let loudnorm = format!("loudnorm=I={target_lufs}:TP=-1.5:LRA=7:print_format=json");
     build_graph_with_loudnorm(has_voice, has_music, sfx, music_gain_db, duck_music, &loudnorm)
 }
 
@@ -240,9 +240,9 @@ pub fn build_pass2_filter_complex(
     measured: &LoudnormMeasurement,
 ) -> String {
     let loudnorm = format!(
-        "loudnorm=I={target_lufs}:TP=-1.2:LRA=7:\
+        "loudnorm=I={target_lufs}:TP=-1.5:LRA=7:\
 measured_I={}:measured_LRA={}:measured_TP={}:measured_thresh={}:offset={}:\
-linear=true:print_format=summary",
+linear=true:print_format=summary,alimiter=limit=0.85:level=false",
         fmt_measured(measured.input_i),
         fmt_measured(measured.input_lra),
         fmt_measured(measured.input_tp),
@@ -435,7 +435,7 @@ mod tests {
     #[test]
     fn voice_only_graph_is_loudnorm_only() {
         let graph = build_filter_complex(true, false, &[], -14.0, true, -15.0);
-        assert_eq!(graph, "[0:a]loudnorm=I=-15:TP=-1.2:LRA=7[aout]");
+        assert_eq!(graph, "[0:a]loudnorm=I=-15:TP=-1.5:LRA=7,alimiter=limit=0.85:level=false[aout]");
         assert!(!graph.contains("sidechaincompress"));
         assert!(!graph.contains("amix"));
     }
@@ -446,7 +446,7 @@ mod tests {
         assert_eq!(gain, -6.0);
         let graph = build_filter_complex(false, true, &[], gain, true, -15.0);
         assert!(graph.contains("[0:a]volume=-6dB[music_g]"), "{graph}");
-        assert!(graph.contains("[music_g]loudnorm=I=-15:TP=-1.2:LRA=7[aout]"), "{graph}");
+        assert!(graph.contains("[music_g]loudnorm=I=-15:TP=-1.5:LRA=7,alimiter=limit=0.85:level=false[aout]"), "{graph}");
         assert!(!graph.contains("sidechaincompress"), "{graph}");
     }
 
@@ -460,7 +460,7 @@ mod tests {
         assert!(graph.contains("sidechaincompress"), "{graph}");
         assert!(graph.contains("amix=inputs=2:duration=longest"), "{graph}");
         assert!(graph.contains("[voice_main][music_duck]amix"), "{graph}");
-        assert!(graph.contains("loudnorm=I=-15:TP=-1.2:LRA=7"), "{graph}");
+        assert!(graph.contains("loudnorm=I=-15:TP=-1.5:LRA=7,alimiter=limit=0.85:level=false"), "{graph}");
     }
 
     #[test]
@@ -489,7 +489,7 @@ mod tests {
         let graph = build_filter_complex(true, false, &[(500, 0.0)], -14.0, true, -14.0);
         assert!(graph.contains("[1:a]adelay=500|500,volume=0dB[sfx0]"), "{graph}");
         assert!(graph.contains("[0:a][sfx0]amix=inputs=2"), "{graph}");
-        assert!(graph.contains("loudnorm=I=-14:TP=-1.2:LRA=7"), "{graph}");
+        assert!(graph.contains("loudnorm=I=-14:TP=-1.5:LRA=7,alimiter=limit=0.85:level=false"), "{graph}");
     }
 
     #[test]
@@ -505,7 +505,7 @@ mod tests {
         let graph = build_pass1_filter_complex(true, true, &[(1200, -4.0)], -14.0, true, -15.0);
         assert!(graph.contains("sidechaincompress"), "{graph}");
         assert!(graph.contains("[2:a]adelay=1200|1200,volume=-4dB[sfx0]"), "{graph}");
-        assert!(graph.contains("loudnorm=I=-15:TP=-1.2:LRA=7:print_format=json[aout]"), "{graph}");
+        assert!(graph.contains("loudnorm=I=-15:TP=-1.5:LRA=7:print_format=json[aout]"), "{graph}");
         // The pre-loudnorm stem mix is identical to the single-pass graph.
         let single = build_filter_complex(true, true, &[(1200, -4.0)], -14.0, true, -15.0);
         let single_prefix = single.split("loudnorm=").next().unwrap();
@@ -569,8 +569,8 @@ Input #0, wav, from 'mix.wav':
         assert!(graph.contains("sidechaincompress"), "{graph}");
         assert!(
             graph.contains(
-                "loudnorm=I=-15:TP=-1.2:LRA=7:measured_I=-19.59:measured_LRA=1.70:\
-measured_TP=-11.38:measured_thresh=-29.59:offset=0.27:linear=true:print_format=summary[aout]"
+                "loudnorm=I=-15:TP=-1.5:LRA=7:measured_I=-19.59:measured_LRA=1.70:\
+measured_TP=-11.38:measured_thresh=-29.59:offset=0.27:linear=true:print_format=summary,alimiter=limit=0.85:level=false[aout]"
             ),
             "{graph}"
         );

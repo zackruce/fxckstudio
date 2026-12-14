@@ -1809,6 +1809,52 @@ async fn handle_http(req: Request<Incoming>, state: StudioState) -> Response<Ful
         };
     }
 
+    // ---- POST /api/projects/duplicate: clone a project into a new workspace copy ----
+    if method == http::Method::POST && decoded == "/api/projects/duplicate" {
+        let bytes = req
+            .into_body()
+            .collect()
+            .await
+            .map(|b| b.to_bytes())
+            .unwrap_or_default();
+        let parsed: Value = serde_json::from_slice(&bytes).unwrap_or_else(|_| json!({}));
+        let new_name = parsed["name"].as_str().unwrap_or("").trim();
+        if new_name.is_empty() {
+            return json_resp(
+                StatusCode::BAD_REQUEST,
+                &json!({ "error": "requires non-empty string field \"name\"" }),
+            );
+        }
+        let source = match parsed["source"]
+            .as_str()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+        {
+            Some(s) => s.to_string(),
+            None => clean_path_string(&state.get_project_dir().await),
+        };
+        let switch_after = parsed["switch"].as_bool().unwrap_or(true);
+        return match state.root.duplicate_project(&source, new_name) {
+            Ok(meta) => {
+                if switch_after {
+                    let target = std::path::PathBuf::from(&meta.path);
+                    state.set_project_dir(target).await;
+                    state.broadcast_reload("project.json");
+                }
+                state.broadcast_activity(&format!("Duplicated project into {}", meta.name));
+                json_resp(StatusCode::OK, &json!({ "ok": true, "project": meta }))
+            }
+            Err(e) => {
+                let status = match e {
+                    fp_core::CoreError::AlreadyExists(_) => StatusCode::CONFLICT,
+                    fp_core::CoreError::NotFound(_) => StatusCode::NOT_FOUND,
+                    _ => StatusCode::BAD_REQUEST,
+                };
+                json_resp(status, &json!({ "error": e.to_string() }))
+            }
+        };
+    }
+
     if method == http::Method::POST && decoded == "/api/projects/open-path" {
         let bytes = match req.into_body().collect().await {
             Ok(b) => b.to_bytes(),

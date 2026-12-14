@@ -1533,8 +1533,19 @@
           <button class="pill-btn solid" id="voice2-generate" type="button">Generate voice</button>
           <button class="pill-btn" id="voice2-mix" type="button">Auto-mix −15 LUFS</button>
         </div>
+        <div id="voice2-wpm-meter" style="font-size:11px;color:var(--muted);margin-top:6px;">0 words · ~0.0s at 155 WPM</div>
         <div class="status-line" id="voice2-status"></div>
         <div id="voice2-words" style="margin-top:8px;"></div>
+        <div id="voice2-captions-box" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+          <div class="pg-row" style="justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Live Captions (.SRT / .VTT)</span>
+            <div style="display:flex;gap:6px;">
+              <button class="pill-btn" id="voice2-copy-srt" type="button" style="padding:3px 9px;font-size:11px;">Copy .SRT</button>
+              <button class="pill-btn" id="voice2-copy-vtt" type="button" style="padding:3px 9px;font-size:11px;">Copy .VTT</button>
+            </div>
+          </div>
+          <pre id="voice2-captions-preview" style="margin:0;max-height:110px;overflow:auto;font-size:11px;line-height:1.4;padding:8px;border-radius:8px;background:rgba(0,0,0,0.22);color:var(--muted);">Generate a voiceover to preview grouped short-form captions.</pre>
+        </div>
       </div>
       <div class="pg-card">
         <h3>Soundboard (@sfx)</h3>
@@ -1609,6 +1620,7 @@
     </div>
 
     <div class="hdr-right">
+      <button id="btn-shortcuts" class="btn-ghost" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
       <button id="btn-theme" class="btn-ghost" title="Switch between Dark and Light Liquid Glass theme">
         <svg class="ico" id="theme-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         <span id="theme-label">Light</span>
@@ -2041,6 +2053,29 @@
       <div class="modal-actions">
         <button id="new-proj-cancel">Cancel</button>
         <button id="new-proj-create" class="btn-primary">Create Short</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: KEYBOARD SHORTCUTS -->
+  <div id="shortcuts-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <div>
+          <div class="modal-title">Keyboard Shortcuts</div>
+          <div class="modal-sub">Speed through preview, framing, and edits.</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:8px 16px;font-size:12px;margin:8px 0 14px;">
+        <span>Play / Pause preview</span><kbd style="padding:2px 7px;border-radius:5px;border:1px solid var(--border);font-family:monospace;">Space</kbd>
+        <span>Step backward / forward 1 frame</span><kbd style="padding:2px 7px;border-radius:5px;border:1px solid var(--border);font-family:monospace;">← / →</kbd>
+        <span>Undo last AI or manual edit</span><kbd style="padding:2px 7px;border-radius:5px;border:1px solid var(--border);font-family:monospace;">Ctrl + Z</kbd>
+        <span>Toggle Safe Zone overlay</span><kbd style="padding:2px 7px;border-radius:5px;border:1px solid var(--border);font-family:monospace;">Z</kbd>
+        <span>Toggle Keyboard Shortcuts</span><kbd style="padding:2px 7px;border-radius:5px;border:1px solid var(--border);font-family:monospace;">?</kbd>
+        <span>Close open modal</span><kbd style="padding:2px 7px;border-radius:5px;border:1px solid var(--border);font-family:monospace;">Esc</kbd>
+      </div>
+      <div class="modal-actions">
+        <button id="shortcuts-close" class="btn-primary">Done</button>
       </div>
     </div>
   </div>
@@ -4466,6 +4501,73 @@ Object.assign(FX, {
     } catch (e) { /* ignore */ }
   });
   loadRunHistory();
+
+  // QoL: Keyboard Shortcuts modal (? / Esc / header button)
+  const scModal = FX.$('shortcuts-modal');
+  const scBtn = FX.$('btn-shortcuts');
+  const scClose = FX.$('shortcuts-close');
+  const openShortcuts = () => { if (scModal) scModal.classList.add('open'); };
+  const closeShortcuts = () => { if (scModal) scModal.classList.remove('open'); };
+  if (scBtn) scBtn.addEventListener('click', openShortcuts);
+  if (scClose) scClose.addEventListener('click', closeShortcuts);
+  if (scModal) scModal.addEventListener('click', (e) => { if (e.target === scModal) closeShortcuts(); });
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    const editing = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+    if (e.key === 'Escape' && scModal && scModal.classList.contains('open')) {
+      closeShortcuts();
+      return;
+    }
+    if (!editing && e.key === '?') {
+      e.preventDefault();
+      if (scModal && scModal.classList.contains('open')) closeShortcuts(); else openShortcuts();
+    }
+  });
+
+  // QoL: Voice Lab live WPM / duration estimator & SRT/VTT preview + copy
+  const vScript = FX.$('voice2-script');
+  const vWpm = FX.$('voice2-wpm-meter');
+  const updateWpm = () => {
+    if (!vScript || !vWpm) return;
+    const words = vScript.value.trim() ? vScript.value.trim().split(/\s+/).length : 0;
+    const estS = words ? (words / 155) * 60 : 0;
+    vWpm.textContent = words + ' words · ~' + estS.toFixed(1) + 's at 155 WPM';
+  };
+  if (vScript) {
+    vScript.addEventListener('input', updateWpm);
+    updateWpm();
+  }
+  const refreshVoiceCaptions = async () => {
+    const pre = FX.$('voice2-captions-preview');
+    if (!pre) return;
+    try {
+      const cap = await FX.jget('/api/captions?format=json&max_words=4');
+      pre.textContent = (cap.srt && cap.srt.trim())
+        ? cap.srt.trim()
+        : 'Generate a voiceover to preview grouped short-form captions.';
+    } catch (e) { /* keep hint */ }
+  };
+  const copyVoiceCaptions = async (fmt) => {
+    try {
+      const res = await fetch('/api/captions?format=' + encodeURIComponent(fmt) + '&max_words=4');
+      const txt = await res.text();
+      if (!txt.trim()) {
+        if (typeof toast === 'function') toast('No captions available yet');
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(txt);
+      }
+      if (typeof toast === 'function') toast('Copied .' + fmt.toUpperCase() + ' captions to clipboard');
+    } catch (e) {
+      if (typeof toast === 'function') toast('Copy failed: ' + (e.message || e));
+    }
+  };
+  const copySrtBtn = FX.$('voice2-copy-srt');
+  if (copySrtBtn) copySrtBtn.addEventListener('click', () => copyVoiceCaptions('srt'));
+  const copyVttBtn = FX.$('voice2-copy-vtt');
+  if (copyVttBtn) copyVttBtn.addEventListener('click', () => copyVoiceCaptions('vtt'));
+  refreshVoiceCaptions();
 
   const carouselBtn = FX.$('btn-carousel-export');
   if (carouselBtn) carouselBtn.addEventListener('click', async () => {

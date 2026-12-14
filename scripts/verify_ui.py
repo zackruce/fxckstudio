@@ -29,7 +29,9 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
 import urllib.parse
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -757,6 +759,31 @@ def main():
             ".then(d=>Array.isArray(d.runs)&&typeof d.summary==='object'&&typeof d.summary.total==='number')")
         check("Run History card + GET /api/runs ledger endpoint work",
               runs_ok is True, f"ok={runs_ok}")
+        cdp.click("#btn-shortcuts")
+        cdp.wait_for("shortcuts modal open",
+                     "document.getElementById('shortcuts-modal').classList.contains('open')")
+        check("Keyboard Shortcuts modal opens via #btn-shortcuts", True)
+        cdp.click("#shortcuts-close")
+        cdp.wait_for("shortcuts modal closed",
+                     "!document.getElementById('shortcuts-modal').classList.contains('open')")
+        check("Keyboard Shortcuts modal closes via #shortcuts-close", True)
+        qol_dom = cdp.evaluate(
+            "!!document.getElementById('voice2-wpm-meter') && !!document.getElementById('voice2-copy-srt') "
+            "&& !!document.getElementById('voice2-copy-vtt')")
+        dup_status = None
+        try:
+            req = urllib.request.Request(
+                f"{studio_url}/api/projects/duplicate",
+                data=b"{}",
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            urllib.request.urlopen(req, timeout=5)
+        except urllib.error.HTTPError as e:
+            dup_status = e.code
+        qol_ok = (qol_dom is True) and (dup_status == 400)
+        check("Voice Lab WPM/captions QoL controls + POST /api/projects/duplicate validation",
+              qol_ok is True, f"ok={qol_ok}")
         agent_needs_key = cdp.evaluate(
             "fetch('/api/agent/run',{method:'POST',headers:{'Content-Type':'application/json'},"
             "body:JSON.stringify({prompt:'verify ui probe'})}).then(r=>r.json())"
