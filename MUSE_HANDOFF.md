@@ -12,7 +12,7 @@ scrub, annotate, and layer-edit the exact same live preview at every step.
 FxckStudio registers itself as an MCP server named `fxckstudio` over stdio, with
 the live Studio HTTP/WebSocket server riding the same process/port.
 
-**Recommended — workspace auto-load.** The repo root ships [.mcp.json](../.mcp.json):
+**Recommended — workspace auto-load.** The repo root ships `.mcp.json`:
 
 ```json
 {
