@@ -142,20 +142,35 @@ pub async fn audit_video(video_path: &Path) -> QaResult<QaReport> {
     };
 
     let (vf_res, af_res) = tokio::join!(vf_fut, af_fut);
-    let vf_err = String::from_utf8_lossy(&vf_res?.stderr).to_string();
+    let vf_out = vf_res?;
+    let vf_err = String::from_utf8_lossy(&vf_out.stderr).to_string();
 
     let black_spans = parse_black_spans(&vf_err);
-    let freeze_spans = parse_freeze_spans(&vf_err);
+    let freeze_spans = parse_freeze_spans_with_duration(&vf_err, duration_s);
 
+    let mut af_failed = false;
     let (integrated_lufs, true_peak_dbtp) = match af_res {
         Some(Ok(out)) => {
+            if !out.status.success() {
+                af_failed = true;
+            }
             let err = String::from_utf8_lossy(&out.stderr);
             parse_ebur128(&err)
         }
-        _ => (None, None),
+        Some(Err(_)) => {
+            af_failed = true;
+            (None, None)
+        }
+        None => (None, None),
     };
 
     let mut issues = Vec::new();
+    if !vf_out.status.success() {
+        issues.push(format!("FFmpeg video QA scan failed ({})", vf_out.status));
+    }
+    if af_failed {
+        issues.push("FFmpeg audio loudness scan failed".into());
+    }
     if width == 0 || height == 0 {
         issues.push("Missing or invalid video dimensions".into());
     }
@@ -234,7 +249,12 @@ fn parse_black_spans(stderr: &str) -> Vec<TimeSpan> {
         .collect()
 }
 
+#[cfg(test)]
 fn parse_freeze_spans(stderr: &str) -> Vec<TimeSpan> {
+    parse_freeze_spans_with_duration(stderr, 0.0)
+}
+
+fn parse_freeze_spans_with_duration(stderr: &str, total_duration_s: f64) -> Vec<TimeSpan> {
     static START_RE: std::sync::OnceLock<Regex> = std::sync::OnceLock::new();
     static END_RE: std::sync::OnceLock<Regex> = std::sync::OnceLock::new();
     static DUR_RE: std::sync::OnceLock<Regex> = std::sync::OnceLock::new();
@@ -255,16 +275,35 @@ fn parse_freeze_spans(stderr: &str) -> Vec<TimeSpan> {
         .filter_map(|c| c[1].parse().ok())
         .collect();
 
-    starts
-        .into_iter()
-        .zip(ends)
-        .zip(durs)
+    let mut spans: Vec<TimeSpan> = starts
+        .iter()
+        .copied()
+        .zip(ends.iter().copied())
+        .zip(durs.iter().copied())
         .map(|((start_s, end_s), duration_s)| TimeSpan {
             start_s,
             end_s,
             duration_s,
         })
-        .collect()
+        .collect();
+
+    // Catch an unclosed freeze extending to EOF (ffmpeg emits freeze_start without freeze_end).
+    let closed = ends.len().min(durs.len());
+    if starts.len() > closed {
+        let trailing_start = starts[closed];
+        let end_s = if total_duration_s > trailing_start {
+            total_duration_s
+        } else {
+            trailing_start
+        };
+        let dur = (end_s - trailing_start).max(0.0);
+        spans.push(TimeSpan {
+            start_s: trailing_start,
+            end_s,
+            duration_s: dur,
+        });
+    }
+    spans
 }
 
 fn parse_ebur128(stderr: &str) -> (Option<f64>, Option<f64>) {
@@ -339,6 +378,15 @@ frame=  360 fps= 30 q=-0.0 size=N/A time=00:00:12.00 bitrate=N/A speed=10x
 
         assert!(parse_freeze_spans("").is_empty());
         assert!(parse_freeze_spans("moving video, no freeze").is_empty());
+
+        let trailing = parse_freeze_spans_with_duration(
+            "[freezedetect @ 0x1] freeze_start: 3.000000\n",
+            10.0,
+        );
+        assert_eq!(trailing.len(), 1);
+        assert_eq!(trailing[0].start_s, 3.0);
+        assert_eq!(trailing[0].end_s, 10.0);
+        assert_eq!(trailing[0].duration_s, 7.0);
     }
 
     #[test]

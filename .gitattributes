@@ -1,0 +1,18 @@
+# Line-ending discipline
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.wav binary
+*.webp binary
+
+# Keep GitHub Linguist accurately reporting Rust as the primary language
+# (styles/ holds 48 generated JS style-pack templates and runtime assets;
+#  studio_ui.html is an embedded WebView asset; docs/ holds SVG diagrams).
+styles/** linguist-vendored
+crates/fp-studio/src/studio_ui.html linguist-vendored
+docs/** linguist-documentation
+scripts/generate_style_library.py linguist-generated

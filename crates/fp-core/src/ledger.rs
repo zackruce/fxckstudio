@@ -11,8 +11,14 @@ use serde_json::Value;
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::{Mutex, OnceLock};
 
 const MAX_LEDGER_ENTRIES: usize = 500;
+
+fn ledger_lock() -> &'static Mutex<()> {
+    static LOCK: OnceLock<Mutex<()>> = OnceLock::new();
+    LOCK.get_or_init(|| Mutex::new(()))
+}
 
 /// One recorded production event in the workspace ledger.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -93,6 +99,7 @@ fn read_all_runs(root_dir: &Path) -> Vec<RunRecord> {
 /// Append a production run to `.fxckstudio/runs.jsonl`, pruning older entries
 /// beyond `MAX_LEDGER_ENTRIES` to keep the ledger bounded.
 pub fn record_run(root_dir: &Path, entry: RunRecord) -> CoreResult<RunRecord> {
+    let _guard = ledger_lock().lock().unwrap_or_else(|e| e.into_inner());
     let path = ledger_path(root_dir);
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent)?;
@@ -110,7 +117,15 @@ pub fn record_run(root_dir: &Path, entry: RunRecord) -> CoreResult<RunRecord> {
             out.push('\n');
         }
     }
-    fs::write(&path, out)?;
+    let tmp = path.with_extension(format!("jsonl.{}.tmp", uuid::Uuid::new_v4().simple()));
+    fs::write(&tmp, out)?;
+    if fs::rename(&tmp, &path).is_err() {
+        let _ = fs::remove_file(&path);
+        if let Err(e) = fs::rename(&tmp, &path) {
+            let _ = fs::remove_file(&tmp);
+            return Err(e.into());
+        }
+    }
     Ok(entry)
 }
 
@@ -197,6 +212,7 @@ pub fn summarize_runs(runs: &[RunRecord]) -> RunSummary {
 
 /// Clear all recorded runs from the workspace ledger, returning the number removed.
 pub fn clear_runs(root_dir: &Path) -> CoreResult<usize> {
+    let _guard = ledger_lock().lock().unwrap_or_else(|e| e.into_inner());
     let count = read_all_runs(root_dir).len();
     let path = ledger_path(root_dir);
     if path.exists() {

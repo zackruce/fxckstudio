@@ -831,10 +831,10 @@ pub async fn handle_audio_speech(
         .duration_since(UNIX_EPOCH)
         .map(|d| d.as_nanos())
         .unwrap_or(0);
-    let temp_wav = cache_dir.join(format!("v1-speech-{ns}.wav"));
-    let temp_words = cache_dir.join(format!("v1-speech-{ns}.words.json"));
-    let temp_srt = cache_dir.join("captions.srt");
-    let had_cache_srt = temp_srt.exists();
+    let req_dir = cache_dir.join(format!("v1-speech-{ns}-{}", std::process::id()));
+    let _ = std::fs::create_dir_all(&req_dir);
+    let temp_wav = req_dir.join("speech.wav");
+    let temp_words = req_dir.join("words.json");
 
     let speaker = map_openai_voice_to_speaker(req.voice.as_deref());
     let vreq = fp_render::voice::VoiceRequest {
@@ -853,11 +853,7 @@ pub async fn handle_audio_speech(
     let report = match fp_render::voice::generate_voice_dispatch(&vreq, Some(&state.tts)).await {
         Ok(r) => r,
         Err(e) => {
-            let _ = std::fs::remove_file(&temp_wav);
-            let _ = std::fs::remove_file(&temp_words);
-            if !had_cache_srt {
-                let _ = std::fs::remove_file(&temp_srt);
-            }
+            let _ = std::fs::remove_dir_all(&req_dir);
             return openai_error(StatusCode::INTERNAL_SERVER_ERROR, "tts_error", e.to_string());
         }
     };
@@ -866,13 +862,8 @@ pub async fn handle_audio_speech(
         std::fs::read(&temp_wav).map_err(|e| format!("failed to read synthesized WAV: {e}"))
     } else {
         let ext = if format == "opus" { "ogg" } else { format.as_str() };
-        let temp_out = cache_dir.join(format!("v1-speech-{ns}.{ext}"));
-        let local_ff = state.root.root_dir.join("bin").join(if cfg!(windows) { "ffmpeg.exe" } else { "ffmpeg" });
-        let ffmpeg = if local_ff.is_file() {
-            local_ff
-        } else {
-            std::path::PathBuf::from("ffmpeg")
-        };
+        let temp_out = req_dir.join(format!("speech.{ext}"));
+        let ffmpeg = fp_core::resolve_tool_bin("ffmpeg");
         let mut cmd = tokio::process::Command::new(ffmpeg);
         cmd.args(["-y", "-hide_banner", "-loglevel", "error", "-i"])
             .arg(&temp_wav);
@@ -898,7 +889,7 @@ pub async fn handle_audio_speech(
             cmd.creation_flags(CREATE_NO_WINDOW);
         }
         let status = cmd.output().await;
-        let res = match status {
+        match status {
             Ok(out) if out.status.success() => std::fs::read(&temp_out)
                 .map_err(|e| format!("failed to read transcoded {format}: {e}")),
             Ok(out) => Err(format!(
@@ -906,16 +897,10 @@ pub async fn handle_audio_speech(
                 String::from_utf8_lossy(&out.stderr).trim()
             )),
             Err(e) => Err(format!("ffmpeg launch failed: {e}")),
-        };
-        let _ = std::fs::remove_file(&temp_out);
-        res
+        }
     };
 
-    let _ = std::fs::remove_file(&temp_wav);
-    let _ = std::fs::remove_file(&temp_words);
-    if !had_cache_srt {
-        let _ = std::fs::remove_file(&temp_srt);
-    }
+    let _ = std::fs::remove_dir_all(&req_dir);
 
     match audio_bytes {
         Ok(bytes) => Response::builder()

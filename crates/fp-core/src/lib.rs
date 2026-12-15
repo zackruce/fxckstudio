@@ -420,7 +420,7 @@ impl StudioRoot {
         if direct.is_absolute() && direct.is_dir() {
             return Ok(direct);
         }
-        let candidate = self.projects_dir.join(name_or_path);
+        let candidate = safe_join(&self.projects_dir, name_or_path)?;
         if candidate.is_dir() {
             return Ok(candidate);
         }
@@ -506,7 +506,7 @@ impl StudioRoot {
             return Err(CoreError::AlreadyExists(safe_name));
         }
 
-        let style_dir = self.styles_dir.join(style_id);
+        let style_dir = safe_join(&self.styles_dir, style_id)?;
         let kit_path = style_dir.join("kit.json");
         if !kit_path.is_file() {
             return Err(CoreError::NotFound(format!("style '{style_id}'")));
@@ -589,7 +589,10 @@ impl StudioRoot {
                 .next()
                 .and_then(|c| c.as_os_str().to_str())
                 .unwrap_or("");
-            if first.eq_ignore_ascii_case("out") || first.eq_ignore_ascii_case("qa") {
+            if first.eq_ignore_ascii_case("out")
+                || first.eq_ignore_ascii_case("qa")
+                || first.eq_ignore_ascii_case(".fxck-undo")
+            {
                 continue;
             }
             let dest = target.join(rel);
@@ -769,6 +772,9 @@ pub fn set_project_duration(project_dir: &Path, duration_s: f64) -> CoreResult<P
 }
 
 pub fn safe_join(root: &Path, rel: &str) -> CoreResult<PathBuf> {
+    if rel.contains('\0') {
+        return Err(CoreError::PathEscape(rel.to_string()));
+    }
     let rel_clean = rel.trim().trim_start_matches(['/', '\\']);
     let rel_path = Path::new(rel_clean);
     let mut out = root.to_path_buf();

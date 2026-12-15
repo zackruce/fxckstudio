@@ -1542,6 +1542,28 @@ async fn handle_http(req: Request<Incoming>, state: StudioState) -> Response<Ful
                     .spawn();
             }
         }
+        #[cfg(target_os = "macos")]
+        {
+            if let Some(ref file) = mp4 {
+                let _ = std::process::Command::new("open")
+                    .args(["-R", &clean_path_string(file)])
+                    .spawn();
+            } else {
+                let _ = std::process::Command::new("open")
+                    .arg(clean_path_string(&target))
+                    .spawn();
+            }
+        }
+        #[cfg(all(unix, not(target_os = "macos")))]
+        {
+            let folder = mp4
+                .as_ref()
+                .and_then(|f| f.parent().map(PathBuf::from))
+                .unwrap_or_else(|| target.clone());
+            let _ = std::process::Command::new("xdg-open")
+                .arg(clean_path_string(&folder))
+                .spawn();
+        }
         return json_resp(
             StatusCode::OK,
             &json!({ "opened": clean_path_string(&target), "has_mp4": mp4.is_some() }),
@@ -2800,29 +2822,46 @@ async fn handle_http(req: Request<Incoming>, state: StudioState) -> Response<Ful
 }
 
 /// Serve a local file with HTTP `Range` (`206 Partial Content`) support so
-/// `<video>` and `<audio>` elements loop and scrub seamlessly.
+/// `<video>` and `<audio>` elements loop and scrub seamlessly without loading
+/// the entire file into RAM on partial range requests.
 async fn serve_file_with_range(
     full: PathBuf,
     range_hdr: Option<String>,
     cache_control: &'static str,
 ) -> Response<Full<Bytes>> {
+    let mime = guess_mime(&full);
     let full_read = full.clone();
-    if let Ok(Ok(bytes)) = tokio::task::spawn_blocking(move || std::fs::read(&full_read)).await {
-        let mime = guess_mime(&full);
-        let total = bytes.len();
-        if let Some(rh) = range_hdr {
-            if let Some((start, end)) = parse_byte_range(&rh, total) {
-                let slice = bytes[start..=end].to_vec();
-                return Response::builder()
-                    .status(StatusCode::PARTIAL_CONTENT)
-                    .header("Content-Type", mime)
-                    .header("Accept-Ranges", "bytes")
-                    .header("Content-Range", format!("bytes {start}-{end}/{total}"))
-                    .header("Access-Control-Allow-Origin", "*")
-                    .header("Cache-Control", cache_control)
-                    .body(Full::new(Bytes::from(slice)))
-                    .unwrap();
+    let res = tokio::task::spawn_blocking(move || -> std::io::Result<(Vec<u8>, Option<(usize, usize, usize)>)> {
+        use std::io::{Read, Seek, SeekFrom};
+        let mut f = std::fs::File::open(&full_read)?;
+        let total_u64 = f.metadata()?.len();
+        let total = usize::try_from(total_u64).unwrap_or(usize::MAX);
+        if let Some(ref rh) = range_hdr {
+            if let Some((start, end)) = parse_byte_range(rh, total) {
+                let len = end - start + 1;
+                f.seek(SeekFrom::Start(start as u64))?;
+                let mut buf = vec![0u8; len];
+                f.read_exact(&mut buf)?;
+                return Ok((buf, Some((start, end, total))));
             }
+        }
+        let mut buf = Vec::with_capacity(total.min(16 * 1024 * 1024));
+        f.read_to_end(&mut buf)?;
+        Ok((buf, None))
+    })
+    .await;
+
+    if let Ok(Ok((bytes, range_info))) = res {
+        if let Some((start, end, total)) = range_info {
+            return Response::builder()
+                .status(StatusCode::PARTIAL_CONTENT)
+                .header("Content-Type", mime)
+                .header("Accept-Ranges", "bytes")
+                .header("Content-Range", format!("bytes {start}-{end}/{total}"))
+                .header("Access-Control-Allow-Origin", "*")
+                .header("Cache-Control", cache_control)
+                .body(Full::new(Bytes::from(bytes)))
+                .unwrap();
         }
         return Response::builder()
             .status(StatusCode::OK)

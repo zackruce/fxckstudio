@@ -542,6 +542,12 @@ pub struct ChatResponse {
 }
 
 pub async fn curl_json_post(url: &str, headers: &[String], body: &str) -> Result<Value, String> {
+    let trimmed_url = url.trim();
+    if !(trimmed_url.starts_with("http://") || trimmed_url.starts_with("https://")) {
+        return Err(format!(
+            "unsupported provider URL scheme (only http:// and https:// are allowed): {trimmed_url}"
+        ));
+    }
     let mut cmd = tokio::process::Command::new("curl");
     cmd.args([
         "-sS",
@@ -549,12 +555,17 @@ pub async fn curl_json_post(url: &str, headers: &[String], body: &str) -> Result
         "120",
         "-X",
         "POST",
-        url,
         "--data-binary",
         "@-",
     ]);
     for header in headers {
         cmd.arg("-H").arg(header);
+    }
+    cmd.arg("--").arg(trimmed_url);
+    #[cfg(windows)]
+    {
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        cmd.creation_flags(CREATE_NO_WINDOW);
     }
     cmd.stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -1392,6 +1403,7 @@ async fn run_cli_with_stdin(
     let mut child = cmd
         .spawn()
         .map_err(|e| format!("failed to spawn CLI '{bin}': {e}"))?;
+    let pid = child.id().unwrap_or(0);
     if let Some(payload) = stdin_payload {
         if let Some(mut stdin) = child.stdin.take() {
             stdin
@@ -1401,10 +1413,18 @@ async fn run_cli_with_stdin(
             let _ = stdin.shutdown().await;
         }
     }
-    let out = child
-        .wait_with_output()
-        .await
-        .map_err(|e| format!("CLI '{bin}' execution failed: {e}"))?;
+    let out = match tokio::time::timeout(
+        std::time::Duration::from_secs(180),
+        child.wait_with_output(),
+    )
+    .await
+    {
+        Ok(res) => res.map_err(|e| format!("CLI '{bin}' execution failed: {e}"))?,
+        Err(_) => {
+            fp_render::kill_process_tree(pid);
+            return Err(format!("CLI '{bin}' timed out after 180s"));
+        }
+    };
     let stdout = String::from_utf8_lossy(&out.stdout).to_string();
     let stderr = String::from_utf8_lossy(&out.stderr).to_string();
     if !out.status.success() && stdout.trim().is_empty() {
