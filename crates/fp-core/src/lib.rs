@@ -775,7 +775,8 @@ pub fn safe_join(root: &Path, rel: &str) -> CoreResult<PathBuf> {
     if rel.contains('\0') {
         return Err(CoreError::PathEscape(rel.to_string()));
     }
-    let rel_clean = rel.trim().trim_start_matches(['/', '\\']);
+    let rel_norm = rel.trim().replace('\\', "/");
+    let rel_clean = rel_norm.trim_start_matches('/');
     let rel_path = Path::new(rel_clean);
     let mut out = root.to_path_buf();
     for comp in rel_path.components() {

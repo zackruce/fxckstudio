@@ -138,6 +138,7 @@ fn build_webview(
     #[cfg(not(target_os = "macos"))]
     {
         use tao::platform::unix::WindowExtUnix;
+        use wry::WebViewBuilderExtUnix;
         let vbox = window.default_vbox().ok_or(wry::Error::InitScriptError)?;
         builder.build_gtk(&vbox)
     }
