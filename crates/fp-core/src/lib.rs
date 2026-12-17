@@ -781,7 +781,15 @@ pub fn safe_join(root: &Path, rel: &str) -> CoreResult<PathBuf> {
     let mut out = root.to_path_buf();
     for comp in rel_path.components() {
         match comp {
-            Component::Normal(seg) => out.push(seg),
+            Component::Normal(seg) => {
+                // Reject Windows drive-letter prefixes (e.g. `C:\evil.txt`, `c:/evil.txt`)
+                // consistently across all platforms; Unix treats `C:` as a normal segment.
+                let b = seg.as_encoded_bytes();
+                if b.len() >= 2 && b[0].is_ascii_alphabetic() && b[1] == b':' {
+                    return Err(CoreError::PathEscape(rel.to_string()));
+                }
+                out.push(seg);
+            }
             Component::CurDir => {}
             Component::ParentDir | Component::RootDir | Component::Prefix(_) => {
                 return Err(CoreError::PathEscape(rel.to_string()));
@@ -1715,6 +1723,8 @@ mod tests {
         assert!(safe_join(root, "..\\secret.txt").is_err());
         assert!(safe_join(root, "a\\..\\..\\b").is_err());
         assert!(safe_join(root, "C:\\evil.txt").is_err());
+        assert!(safe_join(root, "C:/evil.txt").is_err());
+        assert!(safe_join(root, "./c:/evil.txt").is_err());
         assert!(safe_join(root, "scene.js").is_ok());
         assert_eq!(
             safe_join(root, "data/fp-edits.json").expect("nested ok"),
